@@ -1,0 +1,5 @@
+I need you to build a docker compose with either a mongodb or a posgres so that i can query the images that i want to insert in the webpage as well as some useful data such as () so that I am able to manage better the content of my webpage. In particular, this db will eventuallt be put in production and I will eventualy develop a friendly UI so that anybody can manage the images and content of the webpage without hardcoding any piece of data in the code.
+
+Read the data folder and search for hardcoded data. You must understand this data and build a simple but effective schema so that data is understandable in the database. Get an example image and find the best way to put this image in the db so that when you builld with astro this data and images are downloaded from the db.
+
+Do not make mistakes, if you don't understand something ask me questions, think extensively about what you know, what you don't. Reflect on what you need to do and ask me anything else you might need now to make a good plan.

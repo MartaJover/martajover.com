@@ -1,0 +1,30 @@
+---
+import { readingNow } from "@/data/reading";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+---
+
+<section class="section-padding border-t border-surface-border">
+  <div class="container-site">
+    <SectionHeader title="Reading Now" subtitle="Continuous learning at the intersection of design, code, and craft." />
+
+    <ul class="grid gap-4 md:grid-cols-3" role="list">
+      {
+        readingNow.map((item, index) => (
+          <li class="reveal card p-5" style={`transition-delay: ${index * 80}ms`}>
+            <span class="font-mono text-xs uppercase tracking-wider text-accent">{item.type}</span>
+            <h3 class="mt-2 font-medium text-content">
+              {item.url ? (
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
+                  {item.title}
+                </a>
+              ) : (
+                item.title
+              )}
+            </h3>
+            <p class="mt-1 text-sm text-content-muted">{item.author}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

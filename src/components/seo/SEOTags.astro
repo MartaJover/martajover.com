@@ -1,0 +1,76 @@
+---
+import { SEO } from "astro-seo";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/data/config";
+import type { HeadTags } from "@/utils/types/HeadTags";
+
+type Props = HeadTags;
+
+const { title, description, noindex, og } = Astro.props;
+
+const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const pageDescription = description || SITE_DESCRIPTION;
+
+const openGraph = {
+  title: og?.title || pageTitle,
+  type: og?.type || "website",
+  image: og?.image || "/opengraph-image.jpg",
+  alt: og?.alt || `${SITE_NAME} — Design Engineer & Front-End Developer`,
+  url: SITE_URL,
+  description: og?.description || pageDescription,
+};
+---
+
+<head>
+  <SEO
+    charset="UTF-8"
+    title={pageTitle}
+    description={pageDescription}
+    noindex={noindex || false}
+    openGraph={{
+      basic: {
+        title: openGraph.title,
+        type: openGraph.type,
+        image: openGraph.image,
+      },
+      image: { alt: openGraph.alt },
+      optional: {
+        description: openGraph.description,
+        siteName: SITE_NAME,
+      },
+    }}
+    twitter={{
+      card: "summary_large_image",
+      title: openGraph.title,
+      description: openGraph.description,
+      image: openGraph.image,
+    }}
+    extend={{
+      link: [
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        { rel: "sitemap", href: "/sitemap-index.xml" },
+        { rel: "alternate", type: "application/rss+xml", title: "RSS Feed", href: "/rss.xml" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+        },
+      ],
+      meta: [
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "generator", content: Astro.generator },
+        { name: "author", content: SITE_NAME },
+        { name: "theme-color", content: "#09090b", media: "(prefers-color-scheme: dark)" },
+        { name: "theme-color", content: "#fafafa", media: "(prefers-color-scheme: light)" },
+      ],
+    }}
+  />
+  <script is:inline>
+    (function () {
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const useDark = stored === "dark" || (!stored && prefersDark);
+      document.documentElement.classList.toggle("dark", useDark);
+    })();
+  </script>
+</head>

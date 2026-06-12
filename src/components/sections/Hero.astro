@@ -1,0 +1,26 @@
+---
+import Button from "@/components/ui/Button.astro";
+import presentation from "@/data/presentation";
+---
+
+<section class="section-padding relative overflow-hidden">
+  <div class="absolute inset-0 bg-hero-glow" aria-hidden="true"></div>
+  <div class="container-site relative">
+    <div class="reveal max-w-3xl">
+      <p class="mb-4 font-mono text-sm text-accent">Design · Engineering · Automation</p>
+      <h1 class="text-4xl font-bold tracking-tight text-content md:text-6xl md:leading-[1.1]">
+        {presentation.name}
+      </h1>
+      <p class="mt-4 text-xl font-medium text-content md:text-2xl">
+        {presentation.title}
+      </p>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-content-muted">
+        {presentation.subtitle}
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <Button href="/projects" label="View Projects" variant="primary" />
+        <Button href="/cv.pdf" label="Download Resume" variant="secondary" download />
+      </div>
+    </div>
+  </div>
+</section>

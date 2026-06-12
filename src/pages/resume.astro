@@ -1,0 +1,112 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/ui/Button.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { experience } from "@/data/experience";
+import { skillGroups } from "@/data/skills";
+import presentation from "@/data/presentation";
+---
+
+<Layout
+  title="Resume"
+  description="Resume of Marta Jover — Design Engineer & Front-End Developer."
+>
+  <section class="section-padding">
+    <div class="container-site">
+      <SectionHeader
+        title="Resume"
+        subtitle="Design Engineer & Front-End Developer with experience in UX, web development, and digital modernization."
+      />
+
+      <div class="mb-10 flex flex-wrap gap-4">
+        <Button href="/cv.pdf" label="Download PDF" variant="primary" download />
+        <Button href="/contact" label="Contact me" variant="secondary" />
+      </div>
+
+      <div class="grid gap-12 lg:grid-cols-3">
+        <div class="lg:col-span-2 space-y-12">
+          <section aria-labelledby="resume-experience">
+            <h2 id="resume-experience" class="mb-6 text-lg font-semibold text-content">Experience</h2>
+            <div class="space-y-8">
+              {
+                experience.map((entry) => (
+                  <div>
+                    <h3 class="font-medium text-content">{entry.company}</h3>
+                    <div class="mt-4 space-y-6">
+                      {
+                        entry.roles.map((role) => (
+                          <div class="border-l-2 border-accent/30 pl-4">
+                            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                              <h4 class="text-content">{role.title}</h4>
+                              <time class="font-mono text-xs text-content-subtle">{role.period}</time>
+                            </div>
+                            <ul class="mt-2 space-y-1" role="list">
+                              {role.description.map((item) => (
+                                <li class="text-sm text-content-muted">{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))
+                      }
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+        </div>
+
+        <aside class="space-y-8">
+          <section class="card p-6" aria-labelledby="resume-contact">
+            <h2 id="resume-contact" class="mb-4 text-lg font-semibold text-content">Contact</h2>
+            <ul class="space-y-2 text-sm" role="list">
+              <li>
+                <a href={`mailto:${presentation.mail}`} class="text-accent hover:underline">
+                  {presentation.mail}
+                </a>
+              </li>
+              {
+                presentation.socials.map((social) => (
+                  <li>
+                    <a
+                      href={social.link}
+                      class="text-content-muted hover:text-content"
+                      target={social.link.startsWith("mailto:") ? undefined : "_blank"}
+                      rel={social.link.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                    >
+                      {social.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+          <section class="card p-6" aria-labelledby="resume-skills">
+            <h2 id="resume-skills" class="mb-4 text-lg font-semibold text-content">Skills</h2>
+            {
+              skillGroups.map((group) => (
+                <div class="mb-4 last:mb-0">
+                  <h3 class="text-xs font-medium uppercase tracking-wider text-accent">{group.title}</h3>
+                  <p class="mt-2 text-sm text-content-muted">
+                    {group.skills.map((s) => s.name).join(" · ")}
+                  </p>
+                </div>
+              ))
+            }
+          </section>
+
+          <section class="card p-6" aria-labelledby="resume-education">
+            <h2 id="resume-education" class="mb-4 text-lg font-semibold text-content">Education</h2>
+            <p class="text-sm text-content-muted">
+              Industrial Design Engineering
+            </p>
+            <p class="mt-2 text-sm text-accent">
+              Currently studying Full-Stack JavaScript
+            </p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>

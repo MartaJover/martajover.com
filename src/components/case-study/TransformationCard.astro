@@ -1,0 +1,63 @@
+---
+type Props = {
+  number: number;
+  title: string;
+  from: { label: string; items: string[] };
+  to: { label: string; items: string[] };
+  benefits: string[];
+};
+
+const { number, title, from, to, benefits } = Astro.props;
+---
+
+<article class="reveal card overflow-hidden">
+  <div class="border-b border-surface-border bg-surface-elevated/50 px-6 py-4">
+    <div class="flex items-center gap-3">
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 font-mono text-sm font-bold text-accent">
+        {String(number).padStart(2, "0")}
+      </span>
+      <h3 class="font-semibold text-content">{title}</h3>
+    </div>
+  </div>
+
+  <div class="grid gap-6 p-6 md:grid-cols-2">
+    <div>
+      <p class="mb-3 font-mono text-xs uppercase tracking-wider text-content-subtle">{from.label}</p>
+      <ul class="space-y-2" role="list">
+        {
+          from.items.map((item) => (
+            <li class="flex items-center gap-2 text-sm text-content-muted">
+              <span class="text-red-400" aria-hidden="true">−</span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <p class="mb-3 font-mono text-xs uppercase tracking-wider text-accent">{to.label}</p>
+      <ul class="space-y-2" role="list">
+        {
+          to.items.map((item) => (
+            <li class="flex items-center gap-2 text-sm text-content">
+              <span class="text-emerald-400" aria-hidden="true">+</span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-surface-border bg-surface-elevated/30 px-6 py-4">
+    <p class="mb-2 font-mono text-xs uppercase tracking-wider text-content-subtle">Benefits</p>
+    <ul class="flex flex-wrap gap-2" role="list">
+      {
+        benefits.map((benefit) => (
+          <li class="rounded-full bg-accent/10 px-3 py-1 text-xs text-accent">{benefit}</li>
+        ))
+      }
+    </ul>
+  </div>
+</article>

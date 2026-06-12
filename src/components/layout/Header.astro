@@ -1,0 +1,103 @@
+---
+import { mainNav } from "@/data/navigation";
+import presentation from "@/data/presentation";
+import removeTrailingSlash from "@/utils/removeTrailingSlash";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const pathname = removeTrailingSlash(Astro.url.pathname);
+---
+
+<header class="sticky top-0 z-50 border-b border-surface-border/50 bg-surface/80 backdrop-blur-lg">
+  <div class="container-site flex h-16 items-center justify-between gap-4">
+    <a
+      href="/"
+      class="text-sm font-semibold tracking-tight text-content transition-colors hover:text-accent"
+      aria-label={`${presentation.name} — Home`}
+    >
+      MJ
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden md:block">
+      <ul role="list" class="flex items-center gap-1">
+        {
+          mainNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[
+                  "rounded-lg px-3 py-2 text-sm transition-colors",
+                  pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+                    ? "bg-surface-elevated text-content"
+                    : "text-content-muted hover:text-content",
+                ]}
+                aria-current={pathname === item.href ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <ThemeToggle />
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="flex h-9 w-9 items-center justify-center rounded-lg border border-surface-border bg-surface-elevated/50 text-content-muted md:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-surface-border bg-surface md:hidden"
+    aria-label="Mobile navigation"
+  >
+    <ul role="list" class="container-site flex flex-col gap-1 py-4">
+      {
+        mainNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                "block rounded-lg px-3 py-2.5 text-sm transition-colors",
+                pathname === item.href
+                  ? "bg-surface-elevated text-content"
+                  : "text-content-muted hover:text-content",
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script is:inline>
+  function setupMobileMenu() {
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener("click", () => {
+      const isOpen = !menu.classList.contains("hidden");
+      menu.classList.toggle("hidden");
+      toggle.setAttribute("aria-expanded", String(!isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+    });
+  }
+
+  setupMobileMenu();
+  document.addEventListener("astro:after-swap", setupMobileMenu);
+</script>

@@ -1,0 +1,39 @@
+---
+type Step = {
+  phase: string;
+  title: string;
+  description: string;
+};
+
+type Props = {
+  steps: Step[];
+};
+
+const { steps } = Astro.props;
+---
+
+<figure class="card p-6" aria-label="Project timeline">
+  <figcaption class="mb-8 text-sm font-medium text-content">Modernization Timeline</figcaption>
+  <div class="relative">
+    <div class="absolute bottom-4 left-4 top-4 w-px bg-accent/30" aria-hidden="true"></div>
+    <ol class="space-y-8">
+      {
+        steps.map((step, index) => (
+          <li class="relative pl-12">
+            <div
+              class="absolute left-2.5 top-1 h-3 w-3 rounded-full border-2 border-accent bg-surface"
+              aria-hidden="true"
+            >
+            </div>
+            <span class="font-mono text-xs text-accent">Phase {index + 1}</span>
+            <h4 class="mt-1 font-medium text-content">{step.title}</h4>
+            <p class="mt-1 text-sm text-content-muted">{step.description}</p>
+            <span class="mt-2 inline-block rounded bg-surface-elevated px-2 py-0.5 font-mono text-xs text-content-subtle">
+              {step.phase}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</figure>

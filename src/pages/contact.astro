@@ -1,0 +1,55 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import presentation from "@/data/presentation";
+---
+
+<Layout
+  title="Contact"
+  description="Get in touch with Marta Jover — available for design engineering and front-end development opportunities."
+>
+  <section class="section-padding">
+    <div class="container-site">
+      <SectionHeader
+        title="Contact"
+        subtitle="Open to collaborations, freelance projects, and full-time opportunities."
+      />
+
+      <div class="reveal grid gap-8 md:grid-cols-3">
+        {
+          presentation.socials.map((social, index) => (
+            <a
+              href={social.link}
+              class="card group flex flex-col p-8 transition-all hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5"
+              aria-label={social.ariaLabel}
+              target={social.link.startsWith("mailto:") ? undefined : "_blank"}
+              rel={social.link.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+              style={`transition-delay: ${index * 80}ms`}
+            >
+              <span class="font-mono text-xs uppercase tracking-wider text-accent">{social.label}</span>
+              <span class="mt-4 text-lg font-medium text-content transition-colors group-hover:text-accent">
+                {social.link.startsWith("mailto:")
+                  ? presentation.mail
+                  : social.link.replace("https://", "")}
+              </span>
+              <span class="mt-2 text-sm text-content-muted">
+                {social.label === "LinkedIn" && "Connect professionally"}
+                {social.label === "GitHub" && "View my code and projects"}
+                {social.label === "Email" && "Send me a message"}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="reveal mt-16 card p-8 text-center">
+        <p class="text-lg text-content-muted">
+          Prefer a direct conversation? Email me at{" "}
+          <a href={`mailto:${presentation.mail}`} class="text-accent hover:underline">
+            {presentation.mail}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

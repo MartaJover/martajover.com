@@ -1,0 +1,25 @@
+---
+type Props = {
+  href: string;
+  label: string;
+  target?: "_blank" | "_self";
+  isUnderline?: boolean;
+  class?: string;
+};
+
+const { href, label, target = "_blank", isUnderline = false, class: className = "" } = Astro.props;
+const isExternal = href.startsWith("http") || href.startsWith("mailto:");
+---
+
+<a
+  href={href}
+  target={isExternal ? target : "_self"}
+  rel={isExternal && target === "_blank" ? "noopener noreferrer" : undefined}
+  class:list={[
+    "text-accent transition-colors hover:text-content",
+    isUnderline && "underline underline-offset-4",
+    className,
+  ]}
+>
+  {label}
+</a>

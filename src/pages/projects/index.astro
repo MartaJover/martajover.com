@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ProjectCard from "@/components/ui/ProjectCard.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { projects } from "@/data/projects";
+---
+
+<Layout
+  title="Projects"
+  description="Selected projects in UX design, front-end development, and digital modernization."
+>
+  <section class="section-padding">
+    <div class="container-site">
+      <SectionHeader
+        title="Projects"
+        subtitle="Case studies and selected work spanning design systems, UX research, and digital transformation."
+      />
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          projects.map((project) => (
+            <ProjectCard {...project} prominent={project.featured} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

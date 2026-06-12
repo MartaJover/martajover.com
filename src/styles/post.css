@@ -1,0 +1,41 @@
+.prose {
+  @apply max-w-none text-content-muted leading-relaxed;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  @apply text-content font-semibold tracking-tight;
+}
+
+.prose h1 {
+  @apply text-3xl;
+}
+
+.prose h2 {
+  @apply mt-10 text-2xl;
+}
+
+.prose h3 {
+  @apply mt-8 text-xl;
+}
+
+.prose p {
+  @apply mt-4;
+}
+
+.prose a {
+  @apply text-accent underline-offset-4 hover:underline;
+}
+
+.prose ul {
+  @apply mt-4 list-disc space-y-2 pl-6;
+}
+
+.prose code {
+  @apply rounded bg-surface-elevated px-1.5 py-0.5 font-mono text-sm;
+}
+
+.prose pre {
+  @apply mt-6 overflow-x-auto rounded-xl border border-surface-border bg-surface-elevated p-4;
+}

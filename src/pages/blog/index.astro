@@ -1,0 +1,41 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PostCard from "@/components/ui/PostCard.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("posts"))
+  .filter((post) => post.data.isPublish && !post.data.isDraft && post.data.publishedAt <= new Date())
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+
+<Layout
+  title="Blog"
+  description="Articles on design engineering, UX, front-end architecture, and workflow automation."
+>
+  <section class="section-padding">
+    <div class="container-site">
+      <SectionHeader
+        title="Blog"
+        subtitle="Writing about design engineering, modern workflows, and the craft of building digital products."
+      />
+
+      {
+        posts.length === 0 ? (
+          <p class="text-content-muted">Coming soon — stay tuned.</p>
+        ) : (
+          <div class="grid gap-4 md:grid-cols-2">
+            {posts.map((post) => (
+              <PostCard
+                title={post.data.title}
+                description={post.data.description}
+                slug={post.slug}
+                publishedAt={post.data.publishedAt}
+              />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>

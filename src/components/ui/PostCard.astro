@@ -1,0 +1,24 @@
+---
+import formatDate from "@/utils/formatDate";
+
+type Props = {
+  title: string;
+  description: string;
+  slug: string;
+  publishedAt: Date;
+};
+
+const { title, description, slug, publishedAt } = Astro.props;
+---
+
+<article class="card group relative p-5 transition-colors hover:border-accent/30">
+  <time class="font-mono text-xs text-content-subtle" datetime={publishedAt.toISOString()}>
+    {formatDate(publishedAt)}
+  </time>
+  <h3 class="mt-2 font-medium text-content transition-colors group-hover:text-accent">
+    <a href={`/blog/${slug}`} class="before:absolute before:inset-0">
+      {title}
+    </a>
+  </h3>
+  <p class="mt-2 text-sm text-content-muted line-clamp-2">{description}</p>
+</article>

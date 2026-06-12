@@ -1,0 +1,49 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import CareerTimeline from "@/components/sections/CareerTimeline.astro";
+import FeaturedProject from "@/components/sections/FeaturedProject.astro";
+import ReadingNow from "@/components/sections/ReadingNow.astro";
+import PostCard from "@/components/ui/PostCard.astro";
+import Button from "@/components/ui/Button.astro";
+import { getCollection } from "astro:content";
+import { SITE_DESCRIPTION } from "@/data/config";
+
+const posts = (await getCollection("posts"))
+  .filter((post) => post.data.isPublish && !post.data.isDraft && post.data.publishedAt <= new Date())
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+
+<Layout description={SITE_DESCRIPTION} schemaType="WebSite">
+  <Hero />
+  <CareerTimeline />
+  <FeaturedProject />
+
+  {
+    posts.length > 0 && (
+      <section class="section-padding border-t border-surface-border">
+        <div class="container-site">
+          <div class="mb-12 flex items-end justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-semibold tracking-tight text-content md:text-3xl">Latest Writing</h2>
+              <p class="mt-3 text-content-muted">Thoughts on design engineering and modern workflows.</p>
+            </div>
+            <Button href="/blog" label="View all" variant="ghost" />
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            {posts.slice(0, 2).map((post) => (
+              <PostCard
+                title={post.data.title}
+                description={post.data.description}
+                slug={post.slug}
+                publishedAt={post.data.publishedAt}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <ReadingNow />
+</Layout>

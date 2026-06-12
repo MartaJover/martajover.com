@@ -1,0 +1,50 @@
+---
+import Button from "@/components/ui/Button.astro";
+import MetricCard from "@/components/ui/MetricCard.astro";
+import { getFeaturedProject } from "@/data/projects";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+
+const project = getFeaturedProject();
+---
+
+<section class="section-padding">
+  <div class="container-site">
+    <SectionHeader
+      title="Featured Project"
+      subtitle="A case study in digital modernization — transforming legacy workflows into a modern, scalable system."
+    />
+
+    <article class="card reveal overflow-hidden">
+      <div class="grid gap-8 p-6 md:grid-cols-2 md:p-10">
+        <div>
+          <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+            Case Study
+          </span>
+          <h3 class="mt-4 text-2xl font-semibold text-content md:text-3xl">{project.title}</h3>
+          <p class="mt-2 text-accent">{project.subtitle}</p>
+          <p class="mt-4 leading-relaxed text-content-muted">{project.description}</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {
+              project.tags.map((tag) => (
+                <span class="rounded-md bg-surface px-2.5 py-1 font-mono text-xs text-content-subtle">
+                  {tag}
+                </span>
+              ))
+            }
+          </div>
+          <div class="mt-8">
+            <Button href={`/projects/${project.slug}`} label="Read Case Study" variant="primary" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          {
+            project.metrics?.map((metric) => (
+              <MetricCard value={metric.value} label={metric.label} />
+            ))
+          }
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

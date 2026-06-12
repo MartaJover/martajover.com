@@ -1,0 +1,59 @@
+---
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/data/config";
+import presentation from "@/data/presentation";
+
+type Props = {
+  type?: "Person" | "WebSite" | "Article";
+  article?: {
+    title: string;
+    description: string;
+    publishedAt: string;
+    url: string;
+  };
+};
+
+const { type = "Person", article } = Astro.props;
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_NAME,
+  url: SITE_URL,
+  email: presentation.mail,
+  jobTitle: presentation.title,
+  description: SITE_DESCRIPTION,
+  sameAs: presentation.socials
+    .filter((s) => !s.link.startsWith("mailto:"))
+    .map((s) => s.link),
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  author: { "@type": "Person", name: SITE_NAME },
+};
+
+const articleSchema = article
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: article.title,
+      description: article.description,
+      datePublished: article.publishedAt,
+      url: article.url,
+      author: { "@type": "Person", name: SITE_NAME },
+    }
+  : null;
+
+const schema =
+  type === "Article" && articleSchema
+    ? articleSchema
+    : type === "WebSite"
+      ? websiteSchema
+      : personSchema;
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

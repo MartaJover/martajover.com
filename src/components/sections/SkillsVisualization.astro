@@ -1,0 +1,44 @@
+---
+import { skillGroups } from "@/data/skills";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+---
+
+<section class="section-padding">
+  <div class="container-site">
+    <SectionHeader
+      title="Skills"
+      subtitle="A multidisciplinary toolkit spanning design, development, and workflow optimization."
+    />
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        skillGroups.map((group, index) => (
+          <div
+            class="reveal card p-6"
+            style={`transition-delay: ${index * 100}ms`}
+          >
+            <h3 class="text-sm font-medium uppercase tracking-widest text-accent">{group.title}</h3>
+            <ul class="mt-6 space-y-3" role="list">
+              {
+                group.skills.map((skill) => (
+                  <li class="flex items-center gap-3">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                    <span class="text-content">{skill.name}</span>
+                    <div class="ml-auto h-1 max-w-[80px] flex-1 rounded-full bg-surface-border">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-accent to-purple-400"
+                        style={`width: ${skill.level}%`}
+                        role="presentation"
+                        aria-hidden="true"
+                      ></div>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

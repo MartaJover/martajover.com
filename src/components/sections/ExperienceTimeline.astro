@@ -1,0 +1,69 @@
+---
+import { experience } from "@/data/experience";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+---
+
+<section class="section-padding">
+  <div class="container-site">
+    <SectionHeader
+      title="Experience"
+      subtitle="A journey from product design to design engineering — building at the intersection of craft and code."
+    />
+
+    <div class="relative space-y-10">
+      <div
+        class="absolute bottom-0 left-4 top-0 w-px bg-gradient-to-b from-accent/50 via-accent/20 to-transparent md:left-1/2 md:-translate-x-px"
+        aria-hidden="true"
+      >
+      </div>
+
+      {
+        experience.map((entry, entryIndex) => (
+          <div class="reveal relative" style={`transition-delay: ${entryIndex * 80}ms`}>
+            {
+              entry.roles.map((role, roleIndex) => (
+                <article
+                  class:list={[
+                    "card relative mb-6 ml-10 p-6 last:mb-0 md:ml-0 md:w-[calc(50%-2rem)]",
+                    entryIndex % 2 === 0 ? "md:mr-auto" : "md:ml-auto",
+                  ]}
+                >
+                  <div
+                    class:list={[
+                      "absolute -left-[25px] top-8 h-3 w-3 rounded-full border-2 border-accent bg-surface md:left-auto",
+                      entryIndex % 2 === 0 ? "md:-right-10" : "md:-left-10",
+                    ]}
+                    aria-hidden="true"
+                  >
+                  </div>
+
+                  {roleIndex === 0 && (
+                    <p class="mb-3 font-mono text-xs uppercase tracking-wider text-accent">{entry.company}</p>
+                  )}
+
+                  <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                    <h3 class="font-medium text-content">{role.title}</h3>
+                    <time class="shrink-0 font-mono text-xs text-content-subtle" datetime={role.period}>
+                      {role.period}
+                    </time>
+                  </div>
+
+                  <ul class="mt-4 space-y-2">
+                    {
+                      role.description.map((item) => (
+                        <li class="flex gap-2 text-sm text-content-muted">
+                          <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                          {item}
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </article>
+              ))
+            }
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
