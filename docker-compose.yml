@@ -33,5 +33,19 @@ services:
       timeout: 5s
       retries: 5
 
+  admin:
+    build: ./admin
+    ports:
+      - "4322:4322"
+    environment:
+      PUBLIC_API_URL: http://localhost:8000
+    volumes:
+      - ./admin:/app
+      - admin_node_modules:/app/node_modules
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   pgdata:
+  admin_node_modules:

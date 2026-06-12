@@ -15,15 +15,15 @@ flowchart TB
   subgraph docker [Docker Compose]
     DB[(PostgreSQL\n:5432)]
     API[FastAPI API\n:8000]
+    Admin[Admin UI\n:4322]
     DB --> API
+    Admin -->|CRUD + Bearer token| API
   end
 
   subgraph node [npm — your machine]
   Public[Public Astro site\n:4321]
-  Admin[Admin Astro app\n:4322]
   end
 
-  Admin -->|CRUD + Bearer token| API
   Public -->|SSR fetch per request| API
   API --> DB
 
@@ -40,7 +40,7 @@ flowchart TB
 | Component | URL / port | How to start | Purpose |
 |-----------|------------|--------------|---------|
 | **Public site** | http://localhost:4321 | `npm run dev` | Portfolio visitors see this |
-| **Admin UI** | http://localhost:4322 | `npm run admin:dev` | Edit CMS content (local only) |
+| **Admin UI** | http://localhost:4322 | `docker compose up -d` | Edit CMS content (local only) |
 | **FastAPI** | http://localhost:8000 | `docker compose up -d` | REST API + Swagger docs |
 | **PostgreSQL** | `localhost:5432` | `docker compose up -d` | Source of truth for content |
 
@@ -107,37 +107,28 @@ flowchart LR
 
 ```bash
 npm install
-npm run admin:install
 cp .env.example .env
-docker compose up -d       # Postgres + API
-npm run db:seed            # bilingual seed data
-npm run cms:sync           # export fallback JSON + media
+docker compose up -d --build   # Postgres + API + Admin UI
+npm run db:seed                # bilingual seed data
+npm run cms:sync               # export fallback JSON + media
+npm run dev                    # public site → http://localhost:4321
 ```
 
-Start everything:
-
-```bash
-# Terminal 1 — infrastructure
-docker compose up -d
-
-# Terminal 2 — public site
-npm run dev                # http://localhost:4321
-
-# Terminal 3 — admin (optional)
-npm run admin:dev          # http://localhost:4322
-```
+Admin dashboard: **http://localhost:4322** (starts with Docker Compose).
 
 On the admin dashboard (http://localhost:4322), save the API token: **`dev-token`** (matches `ADMIN_API_TOKEN` in `.env`).
 
 ### Daily workflow
 
 ```bash
-docker compose up -d       # if not running
-npm run admin:dev          # edit content
+docker compose up -d       # Postgres + API + Admin (if not running)
+# Edit content at http://localhost:4322
 npm run dev                # preview changes on refresh
 ```
 
 Shortcut: `npm run dev:full` starts Docker + public dev server.
+
+To run the admin UI **outside** Docker (optional): `npm run admin:install && npm run admin:dev`
 
 ---
 
@@ -276,8 +267,9 @@ erDiagram
 
 | Command | Description |
 |---------|-------------|
-| `npm run admin:install` | `npm install` inside `admin/` |
-| `npm run admin:dev` | Admin UI → `:4322` |
+| `docker compose up -d` | Starts Admin UI at http://localhost:4322 (with API + DB) |
+| `npm run admin:install` | `npm install` inside `admin/` (only if running admin outside Docker) |
+| `npm run admin:dev` | Admin UI on host → `:4322` (alternative to Docker) |
 
 ### Tests
 
@@ -299,7 +291,8 @@ erDiagram
 martajover.com/
 ├── api/                    # FastAPI backend (Docker)
 │   └── app/routers/        # REST endpoints
-├── admin/                  # Admin Astro app (:4322, never deployed)
+├── admin/                  # Admin Astro app (:4322, Docker + never deployed)
+│   ├── Dockerfile
 │   └── src/pages/          # CMS editing screens
 ├── db/
 │   └── init.sql            # PostgreSQL schema (bilingual)
