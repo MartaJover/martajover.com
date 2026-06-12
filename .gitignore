@@ -8,6 +8,8 @@
 /public/media/
 
 # misc
+.astro-paper-ref
+.maria-ref
 .DS_Store
 *.pem
 

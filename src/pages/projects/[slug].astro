@@ -29,28 +29,17 @@ const caseStudy = project.caseStudy;
   og={{ title: project.title, description: project.description, type: "article" }}
 >
   <article class="section-padding">
-    <div class="container-site">
-      <header class="reveal mb-16 max-w-3xl">
-        <Button href="/projects" label="← All Projects" variant="ghost" class="mb-8" />
+      <header class="mb-16 max-w-3xl">
+        <Button href="/projects" label="← All Projects" class="mb-8" />
         <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
           {caseStudy ? "Case Study" : "Project"}
         </span>
-        {
-          project.coverImage && (
-            <img
-              src={project.coverImage.publicPath}
-              alt={project.coverImage.altText ?? project.title}
-              class="mt-6 w-full rounded-xl border border-surface-border object-cover max-h-96"
-              loading="eager"
-            />
-          )
-        }
-        <h1 class="mt-4 text-3xl font-bold tracking-tight text-content md:text-5xl">{project.title}</h1>
+        <h1 class="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-5xl">{project.title}</h1>
         <p class="mt-3 text-lg text-accent">{project.subtitle}</p>
-        <p class="mt-6 text-lg leading-relaxed text-content-muted">{project.description}</p>
+        <p class="mt-6 text-lg leading-relaxed text-muted-foreground">{project.description}</p>
         <div class="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
-            <span class="rounded-md bg-surface-elevated px-2.5 py-1 font-mono text-xs text-content-subtle">{tag}</span>
+            <span class="rounded-md bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground">{tag}</span>
           ))}
         </div>
       </header>
@@ -59,13 +48,13 @@ const caseStudy = project.caseStudy;
         caseStudy && (
           <>
             <section class="mb-16" aria-labelledby="challenge-heading">
-              <h2 id="challenge-heading" class="mb-6 text-2xl font-semibold text-content">Challenge</h2>
+              <h2 id="challenge-heading" class="mb-6 text-2xl font-semibold text-foreground">Challenge</h2>
               <div class="grid gap-6 md:grid-cols-2">
                 <div class="card p-6">
-                  <h3 class="font-medium text-content">Legacy Website & Workflow</h3>
+                  <h3 class="font-medium text-foreground">Legacy Website & Workflow</h3>
                   <ul class="mt-4 space-y-2" role="list">
                     {caseStudy.challengeItems.map((item) => (
-                      <li class="flex gap-2 text-sm text-content-muted">
+                      <li class="flex gap-2 text-sm text-muted-foreground">
                         <span class="text-red-400" aria-hidden="true">×</span>
                         {item}
                       </li>
@@ -73,10 +62,10 @@ const caseStudy = project.caseStudy;
                   </ul>
                 </div>
                 <div class="card p-6">
-                  <h3 class="font-medium text-content">Goals</h3>
+                  <h3 class="font-medium text-foreground">Goals</h3>
                   <ul class="mt-4 space-y-2" role="list">
                     {caseStudy.goalItems.map((item) => (
-                      <li class="flex gap-2 text-sm text-content-muted">
+                      <li class="flex gap-2 text-sm text-muted-foreground">
                         <span class="text-emerald-400" aria-hidden="true">✓</span>
                         {item}
                       </li>
@@ -87,7 +76,7 @@ const caseStudy = project.caseStudy;
             </section>
 
             <section class="mb-16" aria-labelledby="architecture-heading">
-              <h2 id="architecture-heading" class="mb-6 text-2xl font-semibold text-content">Architecture</h2>
+              <h2 id="architecture-heading" class="mb-6 text-2xl font-semibold text-foreground">Architecture</h2>
               <div class="grid gap-6 lg:grid-cols-2">
                 <ArchitectureDiagram
                   title={caseStudy.architectureBefore.title}
@@ -101,7 +90,7 @@ const caseStudy = project.caseStudy;
             </section>
 
             <section class="mb-16" aria-labelledby="actions-heading">
-              <h2 id="actions-heading" class="mb-8 text-2xl font-semibold text-content">Actions</h2>
+              <h2 id="actions-heading" class="mb-8 text-2xl font-semibold text-foreground">Actions</h2>
               <div class="space-y-6">
                 {caseStudy.transformations.map((t) => (
                   <TransformationCard {...t} />
@@ -111,12 +100,12 @@ const caseStudy = project.caseStudy;
 
             <section class="mb-16 grid gap-6 lg:grid-cols-2" aria-labelledby="timeline-heading">
               <div>
-                <h2 id="timeline-heading" class="mb-6 text-2xl font-semibold text-content">Timeline</h2>
+                <h2 id="timeline-heading" class="mb-6 text-2xl font-semibold text-foreground">Timeline</h2>
                 <ProcessTimeline steps={caseStudy.timelineSteps} />
               </div>
               <div>
-                <h2 class="mb-6 text-2xl font-semibold text-content">Results</h2>
-                <p class="mb-6 text-content-muted">
+                <h2 class="mb-6 text-2xl font-semibold text-foreground">Results</h2>
+                <p class="mb-6 text-muted-foreground">
                   Measurable impact from the modernization initiative. Replace placeholder values with final metrics as they become available.
                 </p>
                 <div class="grid grid-cols-2 gap-4">
@@ -133,13 +122,12 @@ const caseStudy = project.caseStudy;
       {
         !caseStudy && (
           <section class="card p-8 text-center">
-            <p class="text-content-muted">Full case study coming soon.</p>
+            <p class="text-muted-foreground">Full case study coming soon.</p>
             <div class="mt-6">
-              <Button href="/contact" label="Discuss this project" variant="primary" />
+              <Button href="/contact" label="Discuss this project" />
             </div>
           </section>
         )
       }
-    </div>
   </article>
 </Layout>

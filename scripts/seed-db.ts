@@ -13,7 +13,7 @@ const SITE = {
   person_name: "Marta Jover",
   person_title: "Design Engineer & Front-End Developer",
   person_subtitle:
-    "I design interfaces, build front-end systems, and modernize digital workflows.",
+    "I bridge design and code — crafting interfaces people enjoy and systems teams can actually maintain.",
   email: "martajover.dev@gmail.com",
 };
 
@@ -228,7 +228,7 @@ const PROJECTS = [
         },
       ],
     },
-    cover_image_slug: "fincup-cover",
+    cover_image_slug: null,
   },
   {
     slug: "design-system-foundation",

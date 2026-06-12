@@ -1,41 +1,63 @@
 .prose {
-  @apply max-w-none text-content-muted leading-relaxed;
+  max-width: none;
+  color: var(--muted-foreground);
+  line-height: 1.7;
 }
 
 .prose h1,
 .prose h2,
 .prose h3 {
-  @apply text-content font-semibold tracking-tight;
+  color: var(--foreground);
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .prose h1 {
-  @apply text-3xl;
+  font-size: 1.875rem;
 }
 
 .prose h2 {
-  @apply mt-10 text-2xl;
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
 }
 
 .prose h3 {
-  @apply mt-8 text-xl;
+  margin-top: 2rem;
+  font-size: 1.25rem;
 }
 
 .prose p {
-  @apply mt-4;
+  margin-top: 1rem;
 }
 
 .prose a {
-  @apply text-accent underline-offset-4 hover:underline;
+  color: var(--accent-link);
+  text-underline-offset: 4px;
+}
+
+.prose a:hover {
+  text-decoration: underline;
 }
 
 .prose ul {
-  @apply mt-4 list-disc space-y-2 pl-6;
+  margin-top: 1rem;
+  list-style: disc;
+  padding-left: 1.5rem;
 }
 
 .prose code {
-  @apply rounded bg-surface-elevated px-1.5 py-0.5 font-mono text-sm;
+  border-radius: 0.25rem;
+  background: var(--muted);
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
 }
 
 .prose pre {
-  @apply mt-6 overflow-x-auto rounded-xl border border-surface-border bg-surface-elevated p-4;
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  padding: 1rem;
 }

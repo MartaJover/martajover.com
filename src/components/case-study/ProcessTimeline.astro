@@ -13,7 +13,7 @@ const { steps } = Astro.props;
 ---
 
 <figure class="card p-6" aria-label="Project timeline">
-  <figcaption class="mb-8 text-sm font-medium text-content">Modernization Timeline</figcaption>
+  <figcaption class="mb-8 text-sm font-medium text-foreground">Modernization Timeline</figcaption>
   <div class="relative">
     <div class="absolute bottom-4 left-4 top-4 w-px bg-accent/30" aria-hidden="true"></div>
     <ol class="space-y-8">
@@ -21,14 +21,14 @@ const { steps } = Astro.props;
         steps.map((step, index) => (
           <li class="relative pl-12">
             <div
-              class="absolute left-2.5 top-1 h-3 w-3 rounded-full border-2 border-accent bg-surface"
+              class="absolute left-2.5 top-1 h-3 w-3 rounded-full border-2 border-accent bg-background"
               aria-hidden="true"
             >
             </div>
             <span class="font-mono text-xs text-accent">Phase {index + 1}</span>
-            <h4 class="mt-1 font-medium text-content">{step.title}</h4>
-            <p class="mt-1 text-sm text-content-muted">{step.description}</p>
-            <span class="mt-2 inline-block rounded bg-surface-elevated px-2 py-0.5 font-mono text-xs text-content-subtle">
+            <h4 class="mt-1 font-medium text-foreground">{step.title}</h4>
+            <p class="mt-1 text-sm text-muted-foreground">{step.description}</p>
+            <span class="mt-2 inline-block rounded bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
               {step.phase}
             </span>
           </li>

@@ -9,23 +9,22 @@ import Button from "@/components/ui/Button.astro";
   title="About"
   description="Industrial Design Engineer, UX/UI Designer, and Front-End Developer bridging design and development."
 >
-  <section class="section-padding">
-    <div class="container-site">
+  <section class="content-section">
       <SectionHeader
         title="About"
         subtitle="Bridging design and development to build better digital experiences."
       />
 
-      <div class="reveal grid gap-12 lg:grid-cols-5">
+      <div class="grid gap-12 lg:grid-cols-5">
         <div class="lg:col-span-3">
-          <p class="text-lg leading-relaxed text-content-muted">
-            I'm an <strong class="text-content">Industrial Design Engineer</strong> turned
-            <strong class="text-content">UX/UI Designer</strong> and
-            <strong class="text-content">Front-End Developer</strong>, currently studying
+          <p class="text-lg leading-relaxed text-muted-foreground">
+            I'm an <strong class="text-foreground">Industrial Design Engineer</strong> turned
+            <strong class="text-foreground">UX/UI Designer</strong> and
+            <strong class="text-foreground">Front-End Developer</strong>, currently studying
             Full-Stack JavaScript. My unique background lets me move fluidly between research,
             visual design, and production code.
           </p>
-          <p class="mt-6 leading-relaxed text-content-muted">
+          <p class="mt-6 leading-relaxed text-muted-foreground">
             I specialize in bridging the gap between design and engineering — translating user needs
             into scalable front-end systems, modernizing legacy workflows, and building automation
             that reduces repetitive work. Whether it's a design system, a component architecture, or
@@ -34,13 +33,13 @@ import Button from "@/components/ui/Button.astro";
           </p>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <span class="rounded-full border border-surface-border px-4 py-1.5 text-sm text-content-muted">
+            <span class="rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground">
               Industrial Design Engineer
             </span>
-            <span class="rounded-full border border-surface-border px-4 py-1.5 text-sm text-content-muted">
+            <span class="rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground">
               UX/UI Designer
             </span>
-            <span class="rounded-full border border-surface-border px-4 py-1.5 text-sm text-content-muted">
+            <span class="rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground">
               Front-End Developer
             </span>
             <span class="rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm text-accent">
@@ -49,11 +48,11 @@ import Button from "@/components/ui/Button.astro";
           </div>
 
           <div class="mt-10">
-            <Button href="/contact" label="Get in touch" variant="primary" />
+            <Button href="/contact" label="Get in touch" />
           </div>
         </div>
 
-        <div class="reveal lg:col-span-2">
+        <div class="lg:col-span-2">
           <div class="card p-6">
             <h3 class="text-sm font-medium uppercase tracking-widest text-accent">Design ↔ Development</h3>
             <div class="mt-6 space-y-4">
@@ -64,8 +63,8 @@ import Button from "@/components/ui/Button.astro";
                   </svg>
                 </div>
                 <div>
-                  <p class="font-medium text-content">User-centered design</p>
-                  <p class="text-sm text-content-muted">Research, prototyping, systems</p>
+                  <p class="font-medium text-foreground">User-centered design</p>
+                  <p class="text-sm text-muted-foreground">Research, prototyping, systems</p>
                 </div>
               </div>
               <div class="flex items-center gap-4">
@@ -75,8 +74,8 @@ import Button from "@/components/ui/Button.astro";
                   </svg>
                 </div>
                 <div>
-                  <p class="font-medium text-content">Production-ready code</p>
-                  <p class="text-sm text-content-muted">Astro, React, Tailwind, APIs</p>
+                  <p class="font-medium text-foreground">Production-ready code</p>
+                  <p class="text-sm text-muted-foreground">Astro, React, Tailwind, APIs</p>
                 </div>
               </div>
               <div class="flex items-center gap-4">
@@ -86,15 +85,14 @@ import Button from "@/components/ui/Button.astro";
                   </svg>
                 </div>
                 <div>
-                  <p class="font-medium text-content">Workflow automation</p>
-                  <p class="text-sm text-content-muted">CI/CD, Git, AI tooling</p>
+                  <p class="font-medium text-foreground">Workflow automation</p>
+                  <p class="text-sm text-muted-foreground">CI/CD, Git, AI tooling</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
   </section>
 
   <SkillsVisualization />

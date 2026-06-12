@@ -16,7 +16,7 @@ const isExternal = href.startsWith("http") || href.startsWith("mailto:");
   target={isExternal ? target : "_self"}
   rel={isExternal && target === "_blank" ? "noopener noreferrer" : undefined}
   class:list={[
-    "text-accent transition-colors hover:text-content",
+    "text-accent transition-colors hover:text-foreground",
     isUnderline && "underline underline-offset-4",
     className,
   ]}

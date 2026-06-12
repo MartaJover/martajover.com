@@ -1,37 +1,38 @@
 ---
 import presentation from "@/data/presentation";
 import { SITE_NAME } from "@/data/config";
+
+const currentYear = new Date().getFullYear();
 ---
 
-<footer class="border-t border-surface-border py-12">
-  <div class="container-site flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-    <div>
-      <p class="text-sm font-medium text-content">{SITE_NAME}</p>
-      <p class="mt-1 text-sm text-content-muted">{presentation.title}</p>
+<footer class="shared-footer">
+  <div class="shared-footer-inner">
+    <div class="shared-footer-cta">
+      <h2>Got something worth building? I'd love to hear about it.</h2>
+      <p>
+        Check my <a class="shared-footer-inline-link" href="/resume">resume</a> or reach out directly
+        if something here sparked an idea.
+      </p>
+      <a href={`mailto:${presentation.mail}`}>{presentation.mail}</a>
     </div>
 
-    <nav aria-label="Footer links">
-      <ul role="list" class="flex flex-wrap gap-4">
+    <div class="shared-footer-meta">
+      <div class="shared-footer-links">
         {
           presentation.socials.map((social) => (
-            <li>
-              <a
-                href={social.link}
-                class="text-sm text-content-muted transition-colors hover:text-content"
-                aria-label={social.ariaLabel}
-                target={social.link.startsWith("mailto:") ? undefined : "_blank"}
-                rel={social.link.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-              >
-                {social.label}
-              </a>
-            </li>
+            <a
+              href={social.link}
+              target={social.link.startsWith("mailto:") ? undefined : "_blank"}
+              rel={social.link.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+            >
+              {social.label}
+            </a>
           ))
         }
-      </ul>
-    </nav>
-
-    <p class="text-xs text-content-subtle">
-      &copy; {new Date().getFullYear()} {SITE_NAME}
-    </p>
+      </div>
+      <div class="shared-footer-note">
+        <p>&copy; {currentYear} {SITE_NAME}. All rights reserved.</p>
+      </div>
+    </div>
   </div>
 </footer>

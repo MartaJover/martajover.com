@@ -11,38 +11,37 @@ import presentation from "@/data/presentation";
   title="Resume"
   description="Resume of Marta Jover — Design Engineer & Front-End Developer."
 >
-  <section class="section-padding">
-    <div class="container-site">
+  <section class="content-section">
       <SectionHeader
         title="Resume"
         subtitle="Design Engineer & Front-End Developer with experience in UX, web development, and digital modernization."
       />
 
       <div class="mb-10 flex flex-wrap gap-4">
-        <Button href="/cv.pdf" label="Download PDF" variant="primary" download />
-        <Button href="/contact" label="Contact me" variant="secondary" />
+        <Button href="/cv.pdf" label="Download PDF" download />
+        <Button href="/contact" label="Contact me" />
       </div>
 
       <div class="grid gap-12 lg:grid-cols-3">
         <div class="lg:col-span-2 space-y-12">
           <section aria-labelledby="resume-experience">
-            <h2 id="resume-experience" class="mb-6 text-lg font-semibold text-content">Experience</h2>
+            <h2 id="resume-experience" class="mb-6 text-lg font-semibold text-foreground">Experience</h2>
             <div class="space-y-8">
               {
                 experience.map((entry) => (
                   <div>
-                    <h3 class="font-medium text-content">{entry.company}</h3>
+                    <h3 class="font-medium text-foreground">{entry.company}</h3>
                     <div class="mt-4 space-y-6">
                       {
                         entry.roles.map((role) => (
                           <div class="border-l-2 border-accent/30 pl-4">
                             <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                              <h4 class="text-content">{role.title}</h4>
-                              <time class="font-mono text-xs text-content-subtle">{role.period}</time>
+                              <h4 class="text-foreground">{role.title}</h4>
+                              <time class="font-mono text-xs text-muted-foreground">{role.period}</time>
                             </div>
                             <ul class="mt-2 space-y-1" role="list">
                               {role.description.map((item) => (
-                                <li class="text-sm text-content-muted">{item}</li>
+                                <li class="text-sm text-muted-foreground">{item}</li>
                               ))}
                             </ul>
                           </div>
@@ -58,7 +57,7 @@ import presentation from "@/data/presentation";
 
         <aside class="space-y-8">
           <section class="card p-6" aria-labelledby="resume-contact">
-            <h2 id="resume-contact" class="mb-4 text-lg font-semibold text-content">Contact</h2>
+            <h2 id="resume-contact" class="mb-4 text-lg font-semibold text-foreground">Contact</h2>
             <ul class="space-y-2 text-sm" role="list">
               <li>
                 <a href={`mailto:${presentation.mail}`} class="text-accent hover:underline">
@@ -70,7 +69,7 @@ import presentation from "@/data/presentation";
                   <li>
                     <a
                       href={social.link}
-                      class="text-content-muted hover:text-content"
+                      class="text-muted-foreground hover:text-foreground"
                       target={social.link.startsWith("mailto:") ? undefined : "_blank"}
                       rel={social.link.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                     >
@@ -83,12 +82,12 @@ import presentation from "@/data/presentation";
           </section>
 
           <section class="card p-6" aria-labelledby="resume-skills">
-            <h2 id="resume-skills" class="mb-4 text-lg font-semibold text-content">Skills</h2>
+            <h2 id="resume-skills" class="mb-4 text-lg font-semibold text-foreground">Skills</h2>
             {
               skillGroups.map((group) => (
                 <div class="mb-4 last:mb-0">
                   <h3 class="text-xs font-medium uppercase tracking-wider text-accent">{group.title}</h3>
-                  <p class="mt-2 text-sm text-content-muted">
+                  <p class="mt-2 text-sm text-muted-foreground">
                     {group.skills.map((s) => s.name).join(" · ")}
                   </p>
                 </div>
@@ -97,8 +96,8 @@ import presentation from "@/data/presentation";
           </section>
 
           <section class="card p-6" aria-labelledby="resume-education">
-            <h2 id="resume-education" class="mb-4 text-lg font-semibold text-content">Education</h2>
-            <p class="text-sm text-content-muted">
+            <h2 id="resume-education" class="mb-4 text-lg font-semibold text-foreground">Education</h2>
+            <p class="text-sm text-muted-foreground">
               Industrial Design Engineering
             </p>
             <p class="mt-2 text-sm text-accent">
@@ -107,6 +106,5 @@ import presentation from "@/data/presentation";
           </section>
         </aside>
       </div>
-    </div>
   </section>
 </Layout>

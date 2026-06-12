@@ -13,19 +13,19 @@ const { title, layers } = Astro.props;
 ---
 
 <figure class="card overflow-hidden p-6" aria-label={title}>
-  <figcaption class="mb-6 text-sm font-medium text-content">{title}</figcaption>
+  <figcaption class="mb-6 text-sm font-medium text-foreground">{title}</figcaption>
   <div class="space-y-3">
     {
       layers.map((layer, index) => (
         <div
-          class="rounded-lg border border-surface-border bg-surface p-4"
+          class="rounded-lg border border-border bg-background p-4"
           style={`margin-left: ${index * 12}px`}
         >
           <p class="mb-2 font-mono text-xs uppercase tracking-wider text-accent">{layer.label}</p>
           <div class="flex flex-wrap gap-2">
             {
               layer.items.map((item) => (
-                <span class="rounded bg-surface-elevated px-2 py-1 font-mono text-xs text-content-muted">
+                <span class="rounded bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
                   {item}
                 </span>
               ))

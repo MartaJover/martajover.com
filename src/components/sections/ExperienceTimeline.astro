@@ -4,7 +4,6 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
 ---
 
 <section class="section-padding">
-  <div class="container-site">
     <SectionHeader
       title="Experience"
       subtitle="A journey from product design to design engineering — building at the intersection of craft and code."
@@ -19,7 +18,7 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
 
       {
         experience.map((entry, entryIndex) => (
-          <div class="reveal relative" style={`transition-delay: ${entryIndex * 80}ms`}>
+          <div class="relative" style={`transition-delay: ${entryIndex * 80}ms`}>
             {
               entry.roles.map((role, roleIndex) => (
                 <article
@@ -30,7 +29,7 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
                 >
                   <div
                     class:list={[
-                      "absolute -left-[25px] top-8 h-3 w-3 rounded-full border-2 border-accent bg-surface md:left-auto",
+                      "absolute -left-[25px] top-8 h-3 w-3 rounded-full border-2 border-accent bg-background md:left-auto",
                       entryIndex % 2 === 0 ? "md:-right-10" : "md:-left-10",
                     ]}
                     aria-hidden="true"
@@ -42,8 +41,8 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
                   )}
 
                   <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h3 class="font-medium text-content">{role.title}</h3>
-                    <time class="shrink-0 font-mono text-xs text-content-subtle" datetime={role.period}>
+                    <h3 class="font-medium text-foreground">{role.title}</h3>
+                    <time class="shrink-0 font-mono text-xs text-muted-foreground" datetime={role.period}>
                       {role.period}
                     </time>
                   </div>
@@ -51,7 +50,7 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
                   <ul class="mt-4 space-y-2">
                     {
                       role.description.map((item) => (
-                        <li class="flex gap-2 text-sm text-content-muted">
+                        <li class="flex gap-2 text-sm text-muted-foreground">
                           <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
                           {item}
                         </li>
@@ -65,5 +64,4 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
         ))
       }
     </div>
-  </div>
 </section>

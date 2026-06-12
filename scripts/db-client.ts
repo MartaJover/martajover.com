@@ -1,9 +1,7 @@
 import "dotenv/config";
-import pg from "pg";
+import { Pool } from "pg";
 
-const { Pool } = pg;
-
-export function getPool(): pg.Pool {
+export function getPool(): Pool {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error(

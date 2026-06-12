@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join, extname } from "node:path";
-import type { CmsData, CmsMediaAsset } from "../src/types/cms.js";
+import type { CmsData, CmsMediaAsset, CmsProject } from "../src/types/cms.js";
 import { getPool } from "./db-client.js";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -115,7 +115,7 @@ async function sync() {
       ORDER BY p.sort_order
     `);
 
-    const projects = [];
+    const projects: CmsProject[] = [];
 
     for (const project of projectsResult.rows) {
       const tagsResult = await pool.query(

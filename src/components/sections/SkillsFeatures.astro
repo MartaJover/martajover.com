@@ -1,0 +1,23 @@
+---
+import { featuredSkills } from "@/data/skills";
+---
+
+<section id="skills">
+  {
+    featuredSkills.map((skill) => (
+      <article class="editorial-section">
+        <div class="section-rail">
+          <p class="section-kicker">{skill.title}</p>
+        </div>
+        <div class="story-block">
+          <p>{skill.description}</p>
+          <ul class="skill-tags" role="list">
+            {skill.highlights.map((highlight) => (
+              <li class="skill-tag">{highlight}</li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    ))
+  }
+</section>
