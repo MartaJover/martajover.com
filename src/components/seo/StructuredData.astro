@@ -1,6 +1,6 @@
 ---
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/data/config";
-import presentation from "@/data/presentation";
+import { SITE_NAME, SITE_URL } from "@/data/config";
+import { getCurrentLocale, getPageTranslations } from "@/i18n";
 
 type Props = {
   type?: "Person" | "WebSite" | "Article";
@@ -13,16 +13,18 @@ type Props = {
 };
 
 const { type = "Person", article } = Astro.props;
+const t = getPageTranslations(Astro);
+const locale = getCurrentLocale(Astro);
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE_NAME,
   url: SITE_URL,
-  email: presentation.mail,
-  jobTitle: presentation.title,
-  description: SITE_DESCRIPTION,
-  sameAs: presentation.socials
+  email: t.presentation.mail,
+  jobTitle: t.presentation.title,
+  description: t.site.description,
+  sameAs: t.presentation.socials
     .filter((s) => !s.link.startsWith("mailto:"))
     .map((s) => s.link),
 };
@@ -32,8 +34,9 @@ const websiteSchema = {
   "@type": "WebSite",
   name: SITE_NAME,
   url: SITE_URL,
-  description: SITE_DESCRIPTION,
+  description: t.site.description,
   author: { "@type": "Person", name: SITE_NAME },
+  inLanguage: [locale],
 };
 
 const articleSchema = article

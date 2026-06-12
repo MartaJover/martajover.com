@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header.astro";
 import Footer from "@/components/layout/Footer.astro";
 import SEOTags from "@/components/seo/SEOTags.astro";
 import StructuredData from "@/components/seo/StructuredData.astro";
+import { getCurrentLocale, getPageTranslations } from "@/i18n";
 import type { HeadTags } from "@/utils/types/HeadTags";
 
 import "@/styles/global.css";
@@ -10,6 +11,7 @@ import "@/styles/post.css";
 
 export type Props = HeadTags & {
   schemaType?: "Person" | "WebSite" | "Article";
+  bodyClass?: string;
   article?: {
     title: string;
     description: string;
@@ -18,14 +20,16 @@ export type Props = HeadTags & {
   };
 };
 
-const { schemaType = "Person", article, ...headTags } = Astro.props;
+const { schemaType = "Person", bodyClass, article, ...headTags } = Astro.props;
+const locale = getCurrentLocale(Astro);
+const t = getPageTranslations(Astro);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <SEOTags {...headTags} />
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+  <body class:list={[bodyClass]}>
+    <a class="skip-link" href="#main-content">{t.skipLink}</a>
 
     <div class="page">
       <Header />
@@ -36,39 +40,5 @@ const { schemaType = "Person", article, ...headTags } = Astro.props;
 
     <Footer />
     <StructuredData type={schemaType} article={article} />
-
-    <script is:inline>
-      (() => {
-        const storageKey = "maria-theme";
-        const root = document.documentElement;
-        const toggle = document.querySelector("[data-theme-toggle]");
-        if (!toggle) return;
-
-        const applyTheme = (theme) => {
-          root.dataset.theme = theme;
-          toggle.setAttribute("aria-pressed", String(theme === "dark"));
-          toggle.setAttribute(
-            "aria-label",
-            theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
-          );
-          const bg = window.getComputedStyle(document.body).backgroundColor;
-          document.querySelector("meta[name='theme-color']")?.setAttribute("content", bg);
-        };
-
-        applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
-
-        toggle.addEventListener("click", () => {
-          const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-          localStorage.setItem(storageKey, nextTheme);
-          applyTheme(nextTheme);
-        });
-
-        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-        mediaQuery.addEventListener("change", (event) => {
-          if (localStorage.getItem(storageKey)) return;
-          applyTheme(event.matches ? "dark" : "light");
-        });
-      })();
-    </script>
   </body>
 </html>

@@ -1,0 +1,138 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import MetricCard from "@/components/ui/MetricCard.astro";
+import TransformationCard from "@/components/case-study/TransformationCard.astro";
+import ArchitectureDiagram from "@/components/case-study/ArchitectureDiagram.astro";
+import ProcessTimeline from "@/components/case-study/ProcessTimeline.astro";
+import Button from "@/components/ui/Button.astro";
+import { fetchCmsData } from "@/data/fetch-cms";
+import { getCurrentLocale, getPageTranslations, localizePath } from "@/i18n";
+
+export const prerender = true;
+
+const locale = getCurrentLocale(Astro);
+const t = getPageTranslations(Astro);
+
+export async function getStaticPaths() {
+  const cms = await fetchCmsData("en");
+  return cms.projects.map((project) => ({
+    params: { slug: project.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const project = t.projects.items.find((p) => p.slug === slug);
+
+if (!project) {
+  return Astro.redirect(localizePath("/projects", locale));
+}
+
+const caseStudy = project.caseStudy;
+---
+
+<Layout
+  title={project.title}
+  description={project.description}
+  og={{ title: project.title, description: project.description, type: "article" }}
+>
+  <article class="section-padding">
+      <header class="mb-16 max-w-3xl">
+        <Button href={localizePath("/projects", locale)} label={t.projects.allProjects} class="mb-8" />
+        <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+          {caseStudy ? t.projects.caseStudy : t.projects.project}
+        </span>
+        <h1 class="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-5xl">{project.title}</h1>
+        <p class="mt-3 text-lg text-accent">{project.subtitle}</p>
+        <p class="mt-6 text-lg leading-relaxed text-muted-foreground">{project.description}</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span class="rounded-md bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground">{tag}</span>
+          ))}
+        </div>
+      </header>
+
+      {
+        caseStudy && (
+          <>
+            <section class="mb-16" aria-labelledby="challenge-heading">
+              <h2 id="challenge-heading" class="mb-6 text-2xl font-semibold text-foreground">{t.projects.challenge}</h2>
+              <div class="grid gap-6 md:grid-cols-2">
+                <div class="card p-6">
+                  <h3 class="font-medium text-foreground">{t.projects.legacyTitle}</h3>
+                  <ul class="mt-4 space-y-2" role="list">
+                    {caseStudy.challengeItems.map((item) => (
+                      <li class="flex gap-2 text-sm text-muted-foreground">
+                        <span class="text-red-400" aria-hidden="true">×</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="card p-6">
+                  <h3 class="font-medium text-foreground">{t.projects.goalsTitle}</h3>
+                  <ul class="mt-4 space-y-2" role="list">
+                    {caseStudy.goalItems.map((item) => (
+                      <li class="flex gap-2 text-sm text-muted-foreground">
+                        <span class="text-emerald-400" aria-hidden="true">✓</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section class="mb-16" aria-labelledby="architecture-heading">
+              <h2 id="architecture-heading" class="mb-6 text-2xl font-semibold text-foreground">{t.projects.architecture}</h2>
+              <div class="grid gap-6 lg:grid-cols-2">
+                <ArchitectureDiagram
+                  title={caseStudy.architectureBefore.title}
+                  layers={caseStudy.architectureBefore.layers}
+                />
+                <ArchitectureDiagram
+                  title={caseStudy.architectureAfter.title}
+                  layers={caseStudy.architectureAfter.layers}
+                />
+              </div>
+            </section>
+
+            <section class="mb-16" aria-labelledby="actions-heading">
+              <h2 id="actions-heading" class="mb-8 text-2xl font-semibold text-foreground">{t.projects.actions}</h2>
+              <div class="space-y-6">
+                {caseStudy.transformations.map((item) => (
+                  <TransformationCard {...item} />
+                ))}
+              </div>
+            </section>
+
+            <section class="mb-16 grid gap-6 lg:grid-cols-2" aria-labelledby="timeline-heading">
+              <div>
+                <h2 id="timeline-heading" class="mb-6 text-2xl font-semibold text-foreground">{t.projects.timeline}</h2>
+                <ProcessTimeline steps={caseStudy.timelineSteps} />
+              </div>
+              <div>
+                <h2 class="mb-6 text-2xl font-semibold text-foreground">{t.projects.results}</h2>
+                <p class="mb-6 text-muted-foreground">{t.projects.resultsNote}</p>
+                <div class="grid grid-cols-2 gap-4">
+                  {project.metrics?.map((metric) => (
+                    <MetricCard value={metric.value} label={metric.label} />
+                  ))}
+                </div>
+              </div>
+            </section>
+          </>
+        )
+      }
+
+      {
+        !caseStudy && (
+          <section class="card p-8 text-center">
+            <p class="text-muted-foreground">{t.projects.comingSoon}</p>
+            <div class="mt-6">
+              <Button href={localizePath("/contact", locale)} label={t.projects.discussProject} />
+            </div>
+          </section>
+        )
+      }
+  </article>
+</Layout>

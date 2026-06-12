@@ -2,22 +2,18 @@
 import Layout from "@/layouts/Layout.astro";
 import ProjectCard from "@/components/ui/ProjectCard.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
-import { projects } from "@/data/projects";
+import { getPageTranslations } from "@/i18n";
+
+const t = getPageTranslations(Astro);
 ---
 
-<Layout
-  title="Projects"
-  description="Selected projects in UX design, front-end development, and digital modernization."
->
+<Layout title={t.projects.title} description={t.projects.metaDescription}>
   <section class="content-section">
-      <SectionHeader
-        title="Projects"
-        subtitle="Case studies and selected work spanning design systems, UX research, and digital transformation."
-      />
+      <SectionHeader title={t.projects.title} subtitle={t.projects.subtitle} />
 
       <div class="grid gap-6 md:grid-cols-2">
         {
-          projects.map((project) => (
+          t.projects.items.map((project) => (
             <ProjectCard {...project} prominent={project.featured} />
           ))
         }

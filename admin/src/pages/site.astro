@@ -1,0 +1,203 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Site Settings" active="site">
+  <h2>Site Settings</h2>
+  <div id="status"></div>
+  <form id="site-form" class="card">
+    <label>Site URL</label>
+    <input name="site_url" required />
+
+    <label>Site Name</label>
+    <input name="site_name" required />
+
+    <label>Person Name</label>
+    <input name="person_name" required />
+
+    <label>Email</label>
+    <input name="email" type="email" required />
+
+    <div class="locale-tabs">
+      <button type="button" class="locale-tab active" data-locale="en">EN</button>
+      <button type="button" class="locale-tab" data-locale="es">ES</button>
+    </div>
+
+    <div class="locale-panel active" data-locale="en">
+      <label>Site Description (EN)</label>
+      <textarea name="en_site_description" required></textarea>
+      <label>Person Title (EN)</label>
+      <input name="en_person_title" required />
+      <label>Person Subtitle (EN)</label>
+      <textarea name="en_person_subtitle" required></textarea>
+    </div>
+
+    <div class="locale-panel" data-locale="es">
+      <label>Site Description (ES)</label>
+      <textarea name="es_site_description" required></textarea>
+      <label>Person Title (ES)</label>
+      <input name="es_person_title" required />
+      <label>Person Subtitle (ES)</label>
+      <textarea name="es_person_subtitle" required></textarea>
+    </div>
+
+    <button type="submit">Save site settings</button>
+  </form>
+
+  <h3>Social Links</h3>
+  <div id="social-links"></div>
+  <button id="add-social" class="secondary">Add social link</button>
+</AdminLayout>
+
+<script>
+  import { apiFetch } from "@/lib/api";
+
+  const form = document.getElementById("site-form") as HTMLFormElement;
+  const status = document.getElementById("status")!;
+  const socialContainer = document.getElementById("social-links")!;
+
+  document.querySelectorAll(".locale-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const locale = tab.getAttribute("data-locale");
+      document.querySelectorAll(".locale-tab").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".locale-panel").forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.querySelector(`.locale-panel[data-locale="${locale}"]`)?.classList.add("active");
+    });
+  });
+
+  function showStatus(message: string, type: "success" | "error") {
+    status.innerHTML = `<div class="status ${type}">${message}</div>`;
+  }
+
+  async function loadSite() {
+    const data = await apiFetch<any>("/api/site");
+    if (!data) return;
+    (form.elements.namedItem("site_url") as HTMLInputElement).value = data.site_url;
+    (form.elements.namedItem("site_name") as HTMLInputElement).value = data.site_name;
+    (form.elements.namedItem("person_name") as HTMLInputElement).value = data.person_name;
+    (form.elements.namedItem("email") as HTMLInputElement).value = data.email;
+    (form.elements.namedItem("en_site_description") as HTMLTextAreaElement).value =
+      data.translations.en.site_description;
+    (form.elements.namedItem("en_person_title") as HTMLInputElement).value =
+      data.translations.en.person_title;
+    (form.elements.namedItem("en_person_subtitle") as HTMLTextAreaElement).value =
+      data.translations.en.person_subtitle;
+    (form.elements.namedItem("es_site_description") as HTMLTextAreaElement).value =
+      data.translations.es.site_description;
+    (form.elements.namedItem("es_person_title") as HTMLInputElement).value =
+      data.translations.es.person_title;
+    (form.elements.namedItem("es_person_subtitle") as HTMLTextAreaElement).value =
+      data.translations.es.person_subtitle;
+  }
+
+  async function loadSocialLinks() {
+    const links = await apiFetch<any[]>("/api/site/social-links");
+    socialContainer.innerHTML = links
+      .map(
+        (link) => `
+      <div class="card" data-id="${link.id}">
+        <label>URL</label>
+        <input class="social-url" value="${link.url}" />
+        <label>Sort order</label>
+        <input class="social-sort" type="number" value="${link.sort_order}" />
+        <label>Label EN</label>
+        <input class="social-label-en" value="${link.translations.en.label}" />
+        <label>Aria EN</label>
+        <input class="social-aria-en" value="${link.translations.en.aria_label}" />
+        <label>Label ES</label>
+        <input class="social-label-es" value="${link.translations.es.label}" />
+        <label>Aria ES</label>
+        <input class="social-aria-es" value="${link.translations.es.aria_label}" />
+        <button type="button" class="save-social secondary">Save</button>
+        <button type="button" class="delete-social danger">Delete</button>
+      </div>
+    `,
+      )
+      .join("");
+
+    socialContainer.querySelectorAll(".save-social").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        await apiFetch(`/api/site/social-links/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            url: (card.querySelector(".social-url") as HTMLInputElement).value,
+            sort_order: Number((card.querySelector(".social-sort") as HTMLInputElement).value),
+            translations: {
+              en: {
+                label: (card.querySelector(".social-label-en") as HTMLInputElement).value,
+                aria_label: (card.querySelector(".social-aria-en") as HTMLInputElement).value,
+              },
+              es: {
+                label: (card.querySelector(".social-label-es") as HTMLInputElement).value,
+                aria_label: (card.querySelector(".social-aria-es") as HTMLInputElement).value,
+              },
+            },
+          }),
+        });
+        showStatus("Social link saved", "success");
+      });
+    });
+
+    socialContainer.querySelectorAll(".delete-social").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        if (!confirm("Delete this social link?")) return;
+        await apiFetch(`/api/site/social-links/${id}`, { method: "DELETE" });
+        await loadSocialLinks();
+      });
+    });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    try {
+      await apiFetch("/api/site", {
+        method: "PUT",
+        body: JSON.stringify({
+          site_url: fd.get("site_url"),
+          site_name: fd.get("site_name"),
+          person_name: fd.get("person_name"),
+          email: fd.get("email"),
+          translations: {
+            en: {
+              site_description: fd.get("en_site_description"),
+              person_title: fd.get("en_person_title"),
+              person_subtitle: fd.get("en_person_subtitle"),
+            },
+            es: {
+              site_description: fd.get("es_site_description"),
+              person_title: fd.get("es_person_title"),
+              person_subtitle: fd.get("es_person_subtitle"),
+            },
+          },
+        }),
+      });
+      showStatus("Site settings saved", "success");
+    } catch (err) {
+      showStatus(String(err), "error");
+    }
+  });
+
+  document.getElementById("add-social")!.addEventListener("click", async () => {
+    await apiFetch("/api/site/social-links", {
+      method: "POST",
+      body: JSON.stringify({
+        url: "https://",
+        sort_order: 0,
+        translations: {
+          en: { label: "New", aria_label: "New link" },
+          es: { label: "Nuevo", aria_label: "Nuevo enlace" },
+        },
+      }),
+    });
+    await loadSocialLinks();
+  });
+
+  loadSite().catch((e) => showStatus(String(e), "error"));
+  loadSocialLinks().catch((e) => showStatus(String(e), "error"));
+</script>

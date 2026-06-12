@@ -1,0 +1,52 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Dashboard" active="dashboard">
+  <h2>Dashboard</h2>
+  <p style="color: var(--muted)">Manage bilingual site content stored in PostgreSQL.</p>
+
+  <div id="auth-section" class="card auth-box" style="display:none">
+    <h3>API Authentication</h3>
+    <label for="token">Admin API Token</label>
+    <input id="token" type="password" placeholder="dev-token" />
+    <button id="save-token">Save token</button>
+  </div>
+
+  <div class="card">
+    <h3>Quick links</h3>
+    <ul>
+      <li><a href="/site">Edit site settings & social links</a></li>
+      <li><a href="/ui">Edit UI copy (labels, page chrome)</a></li>
+      <li><a href="/projects">Manage projects & case studies</a></li>
+      <li><a href="/experience">Manage experience timeline</a></li>
+      <li><a href="/skills">Manage skill groups</a></li>
+      <li><a href="/media">Upload media assets</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Dev workflow</h3>
+    <ol>
+      <li><code>docker compose up -d</code> — Postgres + FastAPI</li>
+      <li><code>npm run admin:dev</code> — this admin UI (port 4322)</li>
+      <li><code>npm run dev</code> — public site (port 4321)</li>
+    </ol>
+  </div>
+</AdminLayout>
+
+<script>
+  import { getToken, setToken } from "@/lib/api";
+
+  const authSection = document.getElementById("auth-section")!;
+  const tokenInput = document.getElementById("token") as HTMLInputElement;
+  const saveBtn = document.getElementById("save-token")!;
+
+  authSection.style.display = "block";
+  tokenInput.value = getToken();
+
+  saveBtn.addEventListener("click", () => {
+    setToken(tokenInput.value.trim());
+    alert("Token saved");
+  });
+</script>

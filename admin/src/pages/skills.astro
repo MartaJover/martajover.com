@@ -1,0 +1,145 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Skills" active="skills">
+  <h2>Skills</h2>
+  <div id="status"></div>
+  <div id="skills-list"></div>
+</AdminLayout>
+
+<script>
+  import { apiFetch } from "@/lib/api";
+
+  const container = document.getElementById("skills-list")!;
+  const status = document.getElementById("status")!;
+
+  function showStatus(message: string, type: "success" | "error") {
+    status.innerHTML = `<div class="status ${type}">${message}</div>`;
+  }
+
+  async function load() {
+    const groups = await apiFetch<any[]>("/api/skills");
+    container.innerHTML = groups
+      .map(
+        (group) => `
+      <div class="card" data-id="${group.id}">
+        <label>Group title EN</label>
+        <input class="title-en" value="${group.translations.en.title}" />
+        <label>Group title ES</label>
+        <input class="title-es" value="${group.translations.es.title}" />
+        <button type="button" class="save-group secondary">Save group</button>
+        ${group.skills
+          .map(
+            (skill: any) => `
+          <div class="card" data-skill-id="${skill.id}">
+            <label>Name EN</label>
+            <input class="name-en" value="${skill.translations.en.name}" />
+            <label>Name ES</label>
+            <input class="name-es" value="${skill.translations.es.name}" />
+            <label>Level (0-100)</label>
+            <input class="level" type="number" min="0" max="100" value="${skill.level}" />
+            <button type="button" class="save-skill secondary">Save skill</button>
+            <button type="button" class="delete-skill danger">Delete</button>
+          </div>
+        `,
+          )
+          .join("")}
+        <button type="button" class="add-skill secondary">Add skill</button>
+        <button type="button" class="delete-group danger">Delete group</button>
+      </div>
+    `,
+      )
+      .join("");
+
+    container.querySelectorAll(".save-group").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        await apiFetch(`/api/skills/groups/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            sort_order: 0,
+            translations: {
+              en: { title: (card.querySelector(".title-en") as HTMLInputElement).value },
+              es: { title: (card.querySelector(".title-es") as HTMLInputElement).value },
+            },
+          }),
+        });
+        showStatus("Group saved", "success");
+      });
+    });
+
+    container.querySelectorAll(".save-skill").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest("[data-skill-id]")!;
+        const id = card.getAttribute("data-skill-id")!;
+        await apiFetch(`/api/skills/skills/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            level: Number((card.querySelector(".level") as HTMLInputElement).value),
+            sort_order: 0,
+            translations: {
+              en: { name: (card.querySelector(".name-en") as HTMLInputElement).value },
+              es: { name: (card.querySelector(".name-es") as HTMLInputElement).value },
+            },
+          }),
+        });
+        showStatus("Skill saved", "success");
+      });
+    });
+
+    container.querySelectorAll(".delete-skill").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest("[data-skill-id]")!;
+        const id = card.getAttribute("data-skill-id")!;
+        if (!confirm("Delete skill?")) return;
+        await apiFetch(`/api/skills/skills/${id}`, { method: "DELETE" });
+        await load();
+      });
+    });
+
+    container.querySelectorAll(".add-skill").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const groupId = card.getAttribute("data-id")!;
+        await apiFetch(`/api/skills/groups/${groupId}/skills`, {
+          method: "POST",
+          body: JSON.stringify({
+            level: 50,
+            sort_order: 0,
+            translations: { en: { name: "New skill" }, es: { name: "Nueva habilidad" } },
+          }),
+        });
+        await load();
+      });
+    });
+
+    container.querySelectorAll(".delete-group").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        if (!confirm("Delete group?")) return;
+        await apiFetch(`/api/skills/groups/${id}`, { method: "DELETE" });
+        await load();
+      });
+    });
+  }
+
+  const addBtn = document.createElement("button");
+  addBtn.textContent = "Add skill group";
+  addBtn.className = "secondary";
+  addBtn.addEventListener("click", async () => {
+    await apiFetch("/api/skills/groups", {
+      method: "POST",
+      body: JSON.stringify({
+        sort_order: 0,
+        translations: { en: { title: "New Group" }, es: { title: "Nuevo Grupo" } },
+      }),
+    });
+    await load();
+  });
+  document.querySelector(".admin-main")?.appendChild(addBtn);
+
+  load().catch((e) => showStatus(String(e), "error"));
+</script>

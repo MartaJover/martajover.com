@@ -1,25 +1,28 @@
 ---
-import presentation from "@/data/presentation";
+import { getCurrentLocale, getPageTranslations, localizePath } from "@/i18n";
 import { SITE_NAME } from "@/data/config";
 
+const locale = getCurrentLocale(Astro);
+const t = getPageTranslations(Astro);
 const currentYear = new Date().getFullYear();
 ---
 
 <footer class="shared-footer">
   <div class="shared-footer-inner">
     <div class="shared-footer-cta">
-      <h2>Got something worth building? I'd love to hear about it.</h2>
+      <h2>{t.footer.ctaTitle}</h2>
       <p>
-        Check my <a class="shared-footer-inline-link" href="/resume">resume</a> or reach out directly
-        if something here sparked an idea.
+        {t.footer.ctaBeforeResume}{" "}
+        <a class="shared-footer-inline-link" href={localizePath("/resume", locale)}>{t.footer.resume}</a>{" "}
+        {t.footer.ctaAfterResume}
       </p>
-      <a href={`mailto:${presentation.mail}`}>{presentation.mail}</a>
+      <a href={`mailto:${t.presentation.mail}`}>{t.presentation.mail}</a>
     </div>
 
     <div class="shared-footer-meta">
       <div class="shared-footer-links">
         {
-          presentation.socials.map((social) => (
+          t.presentation.socials.map((social) => (
             <a
               href={social.link}
               target={social.link.startsWith("mailto:") ? undefined : "_blank"}
@@ -31,7 +34,7 @@ const currentYear = new Date().getFullYear();
         }
       </div>
       <div class="shared-footer-note">
-        <p>&copy; {currentYear} {SITE_NAME}. All rights reserved.</p>
+        <p>&copy; {currentYear} {SITE_NAME}. {t.footer.rights}</p>
       </div>
     </div>
   </div>

@@ -2,33 +2,28 @@
 import Layout from "@/layouts/Layout.astro";
 import Button from "@/components/ui/Button.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
-import { experience } from "@/data/experience";
-import { skillGroups } from "@/data/skills";
-import presentation from "@/data/presentation";
+import { getCurrentLocale, getPageTranslations, localizePath } from "@/i18n";
+
+const locale = getCurrentLocale(Astro);
+const t = getPageTranslations(Astro);
 ---
 
-<Layout
-  title="Resume"
-  description="Resume of Marta Jover — Design Engineer & Front-End Developer."
->
+<Layout title={t.resume.title} description={t.resume.metaDescription}>
   <section class="content-section">
-      <SectionHeader
-        title="Resume"
-        subtitle="Design Engineer & Front-End Developer with experience in UX, web development, and digital modernization."
-      />
+      <SectionHeader title={t.resume.title} subtitle={t.resume.subtitle} />
 
       <div class="mb-10 flex flex-wrap gap-4">
-        <Button href="/cv.pdf" label="Download PDF" download />
-        <Button href="/contact" label="Contact me" />
+        <Button href="/cv.pdf" label={t.resume.downloadPdf} download />
+        <Button href={localizePath("/contact", locale)} label={t.resume.contactMe} />
       </div>
 
       <div class="grid gap-12 lg:grid-cols-3">
         <div class="lg:col-span-2 space-y-12">
           <section aria-labelledby="resume-experience">
-            <h2 id="resume-experience" class="mb-6 text-lg font-semibold text-foreground">Experience</h2>
+            <h2 id="resume-experience" class="mb-6 text-lg font-semibold text-foreground">{t.resume.experience}</h2>
             <div class="space-y-8">
               {
-                experience.map((entry) => (
+                t.experience.entries.map((entry) => (
                   <div>
                     <h3 class="font-medium text-foreground">{entry.company}</h3>
                     <div class="mt-4 space-y-6">
@@ -57,15 +52,15 @@ import presentation from "@/data/presentation";
 
         <aside class="space-y-8">
           <section class="card p-6" aria-labelledby="resume-contact">
-            <h2 id="resume-contact" class="mb-4 text-lg font-semibold text-foreground">Contact</h2>
+            <h2 id="resume-contact" class="mb-4 text-lg font-semibold text-foreground">{t.resume.contact}</h2>
             <ul class="space-y-2 text-sm" role="list">
               <li>
-                <a href={`mailto:${presentation.mail}`} class="text-accent hover:underline">
-                  {presentation.mail}
+                <a href={`mailto:${t.presentation.mail}`} class="text-accent hover:underline">
+                  {t.presentation.mail}
                 </a>
               </li>
               {
-                presentation.socials.map((social) => (
+                t.presentation.socials.map((social) => (
                   <li>
                     <a
                       href={social.link}
@@ -82,9 +77,9 @@ import presentation from "@/data/presentation";
           </section>
 
           <section class="card p-6" aria-labelledby="resume-skills">
-            <h2 id="resume-skills" class="mb-4 text-lg font-semibold text-foreground">Skills</h2>
+            <h2 id="resume-skills" class="mb-4 text-lg font-semibold text-foreground">{t.resume.skills}</h2>
             {
-              skillGroups.map((group) => (
+              t.skills.groups.map((group) => (
                 <div class="mb-4 last:mb-0">
                   <h3 class="text-xs font-medium uppercase tracking-wider text-accent">{group.title}</h3>
                   <p class="mt-2 text-sm text-muted-foreground">
@@ -96,13 +91,9 @@ import presentation from "@/data/presentation";
           </section>
 
           <section class="card p-6" aria-labelledby="resume-education">
-            <h2 id="resume-education" class="mb-4 text-lg font-semibold text-foreground">Education</h2>
-            <p class="text-sm text-muted-foreground">
-              Industrial Design Engineering
-            </p>
-            <p class="mt-2 text-sm text-accent">
-              Currently studying Full-Stack JavaScript
-            </p>
+            <h2 id="resume-education" class="mb-4 text-lg font-semibold text-foreground">{t.resume.education}</h2>
+            <p class="text-sm text-muted-foreground">{t.resume.educationDegree}</p>
+            <p class="mt-2 text-sm text-accent">{t.resume.educationCurrent}</p>
           </section>
         </aside>
       </div>

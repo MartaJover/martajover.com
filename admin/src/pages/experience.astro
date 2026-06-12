@@ -1,0 +1,166 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Experience" active="experience">
+  <h2>Experience</h2>
+  <div id="status"></div>
+  <div id="experience-list"></div>
+</AdminLayout>
+
+<script>
+  import { apiFetch } from "@/lib/api";
+
+  const container = document.getElementById("experience-list")!;
+  const status = document.getElementById("status")!;
+
+  function showStatus(message: string, type: "success" | "error") {
+    status.innerHTML = `<div class="status ${type}">${message}</div>`;
+  }
+
+  async function load() {
+    const companies = await apiFetch<any[]>("/api/experience");
+    container.innerHTML = companies
+      .map(
+        (company) => `
+      <div class="card" data-id="${company.id}">
+        <h3>${company.translations.en.name}</h3>
+        <label>Company name EN</label>
+        <input class="name-en" value="${company.translations.en.name}" />
+        <label>Company name ES</label>
+        <input class="name-es" value="${company.translations.es.name}" />
+        <label>Sort order</label>
+        <input class="sort" type="number" value="${company.sort_order}" />
+        <button type="button" class="save-company secondary">Save company</button>
+        <h4>Roles</h4>
+        ${company.roles
+          .map(
+            (role: any) => `
+          <div class="card" data-role-id="${role.id}">
+            <label>Period</label>
+            <input class="period" value="${role.period}" />
+            <label>Title EN</label>
+            <input class="title-en" value="${role.translations.en.title}" />
+            <label>Title ES</label>
+            <input class="title-es" value="${role.translations.es.title}" />
+            <label>Description EN (one per line)</label>
+            <textarea class="desc-en">${role.translations.en.description.join("\n")}</textarea>
+            <label>Description ES (one per line)</label>
+            <textarea class="desc-es">${role.translations.es.description.join("\n")}</textarea>
+            <button type="button" class="save-role secondary">Save role</button>
+            <button type="button" class="delete-role danger">Delete role</button>
+          </div>
+        `,
+          )
+          .join("")}
+        <button type="button" class="add-role secondary">Add role</button>
+        <button type="button" class="delete-company danger">Delete company</button>
+      </div>
+    `,
+      )
+      .join("");
+
+    container.querySelectorAll(".save-company").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        await apiFetch(`/api/experience/companies/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            sort_order: Number((card.querySelector(".sort") as HTMLInputElement).value),
+            translations: {
+              en: { name: (card.querySelector(".name-en") as HTMLInputElement).value },
+              es: { name: (card.querySelector(".name-es") as HTMLInputElement).value },
+            },
+          }),
+        });
+        showStatus("Company saved", "success");
+      });
+    });
+
+    container.querySelectorAll(".save-role").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest("[data-role-id]")!;
+        const id = card.getAttribute("data-role-id")!;
+        await apiFetch(`/api/experience/roles/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            period: (card.querySelector(".period") as HTMLInputElement).value,
+            sort_order: 0,
+            translations: {
+              en: {
+                title: (card.querySelector(".title-en") as HTMLInputElement).value,
+                description: (card.querySelector(".desc-en") as HTMLTextAreaElement).value
+                  .split("\n")
+                  .filter(Boolean),
+              },
+              es: {
+                title: (card.querySelector(".title-es") as HTMLInputElement).value,
+                description: (card.querySelector(".desc-es") as HTMLTextAreaElement).value
+                  .split("\n")
+                  .filter(Boolean),
+              },
+            },
+          }),
+        });
+        showStatus("Role saved", "success");
+      });
+    });
+
+    container.querySelectorAll(".delete-role").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest("[data-role-id]")!;
+        const id = card.getAttribute("data-role-id")!;
+        if (!confirm("Delete role?")) return;
+        await apiFetch(`/api/experience/roles/${id}`, { method: "DELETE" });
+        await load();
+      });
+    });
+
+    container.querySelectorAll(".add-role").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const companyId = card.getAttribute("data-id")!;
+        await apiFetch(`/api/experience/companies/${companyId}/roles`, {
+          method: "POST",
+          body: JSON.stringify({
+            period: "Period",
+            sort_order: 0,
+            translations: {
+              en: { title: "New role", description: [] },
+              es: { title: "Nuevo rol", description: [] },
+            },
+          }),
+        });
+        await load();
+      });
+    });
+
+    container.querySelectorAll(".delete-company").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        if (!confirm("Delete company and all roles?")) return;
+        await apiFetch(`/api/experience/companies/${id}`, { method: "DELETE" });
+        await load();
+      });
+    });
+  }
+
+  const addBtn = document.createElement("button");
+  addBtn.textContent = "Add company";
+  addBtn.className = "secondary";
+  addBtn.addEventListener("click", async () => {
+    await apiFetch("/api/experience/companies", {
+      method: "POST",
+      body: JSON.stringify({
+        sort_order: 0,
+        translations: { en: { name: "New Company" }, es: { name: "Nueva Empresa" } },
+      }),
+    });
+    await load();
+  });
+  document.querySelector(".admin-main")?.appendChild(addBtn);
+
+  load().catch((e) => showStatus(String(e), "error"));
+</script>

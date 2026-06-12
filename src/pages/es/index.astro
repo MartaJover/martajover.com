@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import SkillsFeatures from "@/components/sections/SkillsFeatures.astro";
+import { getPageTranslations } from "@/i18n";
+
+const t = getPageTranslations(Astro);
+---
+
+<Layout description={t.site.description} schemaType="WebSite" bodyClass="home-page">
+  <Hero />
+  <SkillsFeatures />
+</Layout>

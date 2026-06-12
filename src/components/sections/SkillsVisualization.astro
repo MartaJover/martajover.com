@@ -1,21 +1,17 @@
 ---
-import { skillGroups } from "@/data/skills";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getPageTranslations } from "@/i18n";
+
+const t = getPageTranslations(Astro);
 ---
 
 <section class="section-padding">
-    <SectionHeader
-      title="Skills"
-      subtitle="A multidisciplinary toolkit spanning design, development, and workflow optimization."
-    />
+    <SectionHeader title={t.skills.title} subtitle={t.skills.subtitle} />
 
     <div class="grid gap-6 md:grid-cols-3">
       {
-        skillGroups.map((group, index) => (
-          <div
-            class="card p-6"
-            style={`transition-delay: ${index * 100}ms`}
-          >
+        t.skills.groups.map((group, index) => (
+          <div class="card p-6" style={`transition-delay: ${index * 100}ms`}>
             <h3 class="text-sm font-medium uppercase tracking-widest text-accent">{group.title}</h3>
             <ul class="mt-6 space-y-3" role="list">
               {

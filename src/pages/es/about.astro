@@ -1,0 +1,64 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SkillsVisualization from "@/components/sections/SkillsVisualization.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Button from "@/components/ui/Button.astro";
+import { getCurrentLocale, getPageTranslations, localizePath } from "@/i18n";
+
+const locale = getCurrentLocale(Astro);
+const t = getPageTranslations(Astro);
+---
+
+<Layout title={t.about.title} description={t.about.metaDescription}>
+  <section class="content-section">
+      <SectionHeader title={t.about.title} subtitle={t.about.subtitle} />
+
+      <div class="grid gap-12 lg:grid-cols-5">
+        <div class="lg:col-span-3">
+          <p class="text-lg leading-relaxed text-muted-foreground">
+            {t.about.paragraph1}
+          </p>
+          <p class="mt-6 leading-relaxed text-muted-foreground">
+            {t.about.paragraph2}
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            {
+              t.about.badges.map((badge) => (
+                <span class="rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground">
+                  {badge}
+                </span>
+              ))
+            }
+          </div>
+
+          <div class="mt-10">
+            <Button href={localizePath("/contact", locale)} label={t.hero.getInTouch} />
+          </div>
+        </div>
+
+        <div class="lg:col-span-2">
+          <div class="card p-6">
+            <h3 class="text-sm font-medium uppercase tracking-widest text-accent">{t.about.bridgeTitle}</h3>
+            <div class="mt-6 space-y-4">
+              {
+                t.about.bridgeItems.map((item) => (
+                  <div class="flex items-center gap-4">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                      <span class="text-lg" aria-hidden="true">↔</span>
+                    </div>
+                    <div>
+                      <p class="font-medium text-foreground">{item.title}</p>
+                      <p class="text-sm text-muted-foreground">{item.description}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <SkillsVisualization />
+</Layout>

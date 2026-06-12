@@ -1,78 +1,73 @@
 ---
-import { mainNav } from "@/data/navigation";
-import presentation from "@/data/presentation";
+import {
+  getCurrentLocale,
+  getLocaleSwitchPath,
+  getPageTranslations,
+  localizePath,
+  stripLocalePrefix,
+} from "@/i18n";
 import removeTrailingSlash from "@/utils/removeTrailingSlash";
 
-const pathname = removeTrailingSlash(Astro.url.pathname);
-const navLinks = mainNav.filter((item) => item.href !== "/");
+const locale = getCurrentLocale(Astro);
+const t = getPageTranslations(Astro);
+const pathname = stripLocalePrefix(removeTrailingSlash(Astro.url.pathname));
+
+const navItems = t.navigation.filter((item) => item.href !== "/");
+
+const contactHref = localizePath("/contact", locale);
+const enHref = getLocaleSwitchPath(Astro.url.pathname, "en");
+const esHref = getLocaleSwitchPath(Astro.url.pathname, "es");
 ---
 
 <header class="shared-header">
-  <a class="shared-brand" href="/" aria-label={`${presentation.name} homepage`}>
-    <span class="shared-brand-mark">{presentation.name}</span>
+  <a class="shared-brand" href={localizePath("/", locale)} aria-label={t.header.brandAria}>
+    <span class="shared-brand-mark">{t.presentation.name}</span>
   </a>
 
   <div class="shared-header-actions">
     <nav class="shared-nav shared-nav-desktop" aria-label="Primary navigation">
       {
-        navLinks.map((item) => (
-          <a
-            href={item.href}
-            aria-current={
-              pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
-                ? "page"
-                : undefined
-            }
-          >
-            {item.label}
-          </a>
-        ))
+        navItems.map((item) => {
+          const href = localizePath(item.href, locale);
+          const isCurrent =
+            pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+          return (
+            <a href={href} aria-current={isCurrent ? "page" : undefined}>
+              {item.label}
+            </a>
+          );
+        })
       }
     </nav>
 
-    <button
-      class="shared-theme-toggle"
-      type="button"
-      data-theme-toggle
-      aria-label="Switch to dark mode"
-      aria-pressed="false"
+    <a class="shared-contact-cta" href={contactHref}>{t.header.contactCta}</a>
+
+    <div
+      class="shared-lang-switcher"
+      role="group"
+      aria-label={locale === "en" ? t.header.switchToEs : t.header.switchToEn}
     >
-      <span class="shared-theme-toggle-icons" aria-hidden="true">
-        <svg
-          class="shared-theme-icon shared-theme-icon-sun"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <circle cx="12" cy="12" r="4.25"></circle>
-          <path d="M12 2.75v2.5"></path>
-          <path d="M12 18.75v2.5"></path>
-          <path d="M21.25 12h-2.5"></path>
-          <path d="M5.25 12h-2.5"></path>
-          <path d="M18.54 5.46l-1.77 1.77"></path>
-          <path d="M7.23 16.77l-1.77 1.77"></path>
-          <path d="M18.54 18.54l-1.77-1.77"></path>
-          <path d="M7.23 7.23 5.46 5.46"></path>
-        </svg>
-        <svg
-          class="shared-theme-icon shared-theme-icon-moon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M20.2 14.35A8.75 8.75 0 1 1 9.65 3.8 7 7 0 0 0 20.2 14.35Z"></path>
-        </svg>
-      </span>
-    </button>
+      <a
+        href={enHref}
+        class:list={[{ "is-active": locale === "en" }]}
+        aria-current={locale === "en" ? "true" : undefined}
+        hreflang="en"
+      >
+        {t.header.langEn}
+      </a>
+      <span class="shared-lang-divider" aria-hidden="true">/</span>
+      <a
+        href={esHref}
+        class:list={[{ "is-active": locale === "es" }]}
+        aria-current={locale === "es" ? "true" : undefined}
+        hreflang="es"
+      >
+        {t.header.langEs}
+      </a>
+    </div>
 
     <details class="shared-nav-mobile">
-      <summary class="shared-nav-toggle" aria-label="Toggle navigation menu">
+      <summary class="shared-nav-toggle" aria-label={t.header.menuToggle}>
         <span class="shared-nav-toggle-box" aria-hidden="true">
           <span></span>
           <span></span>
@@ -81,7 +76,17 @@ const navLinks = mainNav.filter((item) => item.href !== "/");
       </summary>
 
       <nav class="shared-mobile-panel" aria-label="Mobile">
-        {navLinks.map((item) => <a href={item.href}>{item.label}</a>)}
+        {
+          navItems.map((item) => (
+            <a href={localizePath(item.href, locale)}>{item.label}</a>
+          ))
+        }
+        <a href={contactHref}>{t.header.contactCta}</a>
+        <div class="shared-mobile-lang">
+          <a href={enHref} class:list={[{ "is-active": locale === "en" }]} hreflang="en">{t.header.langEn}</a>
+          <span aria-hidden="true">/</span>
+          <a href={esHref} class:list={[{ "is-active": locale === "es" }]} hreflang="es">{t.header.langEs}</a>
+        </div>
       </nav>
     </details>
   </div>

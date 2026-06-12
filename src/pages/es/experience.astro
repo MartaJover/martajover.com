@@ -1,0 +1,11 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ExperienceTimeline from "@/components/sections/ExperienceTimeline.astro";
+import { getPageTranslations } from "@/i18n";
+
+const t = getPageTranslations(Astro);
+---
+
+<Layout title={t.experience.title} description={t.experience.metaDescription}>
+  <ExperienceTimeline />
+</Layout>

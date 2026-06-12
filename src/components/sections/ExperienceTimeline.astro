@@ -1,13 +1,12 @@
 ---
-import { experience } from "@/data/experience";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getPageTranslations } from "@/i18n";
+
+const t = getPageTranslations(Astro);
 ---
 
 <section class="section-padding">
-    <SectionHeader
-      title="Experience"
-      subtitle="A journey from product design to design engineering — building at the intersection of craft and code."
-    />
+    <SectionHeader title={t.experience.title} subtitle={t.experience.subtitle} />
 
     <div class="relative space-y-10">
       <div
@@ -17,7 +16,7 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
       </div>
 
       {
-        experience.map((entry, entryIndex) => (
+        t.experience.entries.map((entry, entryIndex) => (
           <div class="relative" style={`transition-delay: ${entryIndex * 80}ms`}>
             {
               entry.roles.map((role, roleIndex) => (

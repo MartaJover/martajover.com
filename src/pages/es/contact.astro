@@ -1,0 +1,48 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getPageTranslations } from "@/i18n";
+
+const t = getPageTranslations(Astro);
+---
+
+<Layout title={t.contact.title} description={t.contact.metaDescription}>
+  <section class="content-section">
+      <SectionHeader title={t.contact.title} subtitle={t.contact.subtitle} />
+
+      <div class="grid gap-8 md:grid-cols-3">
+        {
+          t.presentation.socials.map((social) => (
+            <a
+              href={social.link}
+              class="card group flex flex-col p-8 hover:text-accent"
+              aria-label={social.ariaLabel}
+              target={social.link.startsWith("mailto:") ? undefined : "_blank"}
+              rel={social.link.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+            >
+              <span class="font-mono text-xs uppercase tracking-wider text-accent">{social.label}</span>
+              <span class="mt-4 text-lg font-medium text-foreground transition-colors group-hover:text-accent">
+                {social.link.startsWith("mailto:")
+                  ? t.presentation.mail
+                  : social.link.replace("https://", "")}
+              </span>
+              <span class="mt-2 text-sm text-muted-foreground">
+                {social.label === "LinkedIn" && t.contact.linkedInHint}
+                {social.label === "GitHub" && t.contact.githubHint}
+                {social.label === "Email" && t.contact.emailHint}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="mt-16 card p-8 text-center">
+        <p class="text-lg text-muted-foreground">
+          {t.contact.directEmail}{" "}
+          <a href={`mailto:${t.presentation.mail}`} class="text-accent hover:underline">
+            {t.presentation.mail}
+          </a>
+        </p>
+      </div>
+  </section>
+</Layout>

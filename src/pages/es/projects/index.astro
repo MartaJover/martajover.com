@@ -1,0 +1,22 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ProjectCard from "@/components/ui/ProjectCard.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getPageTranslations } from "@/i18n";
+
+const t = getPageTranslations(Astro);
+---
+
+<Layout title={t.projects.title} description={t.projects.metaDescription}>
+  <section class="content-section">
+      <SectionHeader title={t.projects.title} subtitle={t.projects.subtitle} />
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          t.projects.items.map((project) => (
+            <ProjectCard {...project} prominent={project.featured} />
+          ))
+        }
+      </div>
+  </section>
+</Layout>

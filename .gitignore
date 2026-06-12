@@ -1,5 +1,10 @@
 # dependencies
 /node_modules
+/admin/node_modules
+
+# tests
+/test-results
+/playwright-report
 
 # build
 /dist

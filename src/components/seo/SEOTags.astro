@@ -1,22 +1,24 @@
 ---
 import { SEO } from "astro-seo";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/data/config";
+import { SITE_NAME, SITE_URL } from "@/data/config";
+import { getPageTranslations } from "@/i18n";
 import type { HeadTags } from "@/utils/types/HeadTags";
 
 type Props = HeadTags;
 
 const { title, description, noindex, og } = Astro.props;
+const t = getPageTranslations(Astro);
+const siteDescription = description || t.site.description;
 
 const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
-const pageDescription = description || SITE_DESCRIPTION;
 
 const openGraph = {
   title: og?.title || pageTitle,
   type: og?.type || "website",
   image: og?.image || "/opengraph-image.jpg",
-  alt: og?.alt || `${SITE_NAME} — Design Engineer & Front-End Developer`,
+  alt: og?.alt || `${SITE_NAME} — ${t.presentation.title}`,
   url: SITE_URL,
-  description: og?.description || pageDescription,
+  description: og?.description || siteDescription,
 };
 ---
 
@@ -24,7 +26,7 @@ const openGraph = {
   <SEO
     charset="UTF-8"
     title={pageTitle}
-    description={pageDescription}
+    description={siteDescription}
     noindex={noindex || false}
     openGraph={{
       basic: {
@@ -58,23 +60,11 @@ const openGraph = {
       ],
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { name: "color-scheme", content: "light dark" },
+        { name: "color-scheme", content: "light" },
         { name: "generator", content: Astro.generator },
         { name: "author", content: SITE_NAME },
-        { name: "theme-color", content: "" },
+        { name: "theme-color", content: "#f4f3ef" },
       ],
     }}
   />
-  <script is:inline>
-    (() => {
-      const storageKey = "maria-theme";
-      const root = document.documentElement;
-      const storedTheme = localStorage.getItem(storageKey);
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-      root.dataset.theme =
-        storedTheme === "dark" || storedTheme === "light" ? storedTheme : systemTheme;
-    })();
-  </script>
 </head>

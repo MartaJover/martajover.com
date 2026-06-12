@@ -1,0 +1,99 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Reading List" active="reading">
+  <h2>Reading List</h2>
+  <div id="status"></div>
+  <div id="reading-list"></div>
+</AdminLayout>
+
+<script>
+  import { apiFetch } from "@/lib/api";
+
+  const container = document.getElementById("reading-list")!;
+  const status = document.getElementById("status")!;
+
+  function showStatus(message: string, type: "success" | "error") {
+    status.innerHTML = `<div class="status ${type}">${message}</div>`;
+  }
+
+  async function load() {
+    const items = await apiFetch<any[]>("/api/reading");
+    container.innerHTML = items
+      .map(
+        (item) => `
+      <div class="card" data-id="${item.id}">
+        <label>Title EN</label>
+        <input class="title-en" value="${item.translations.en.title}" />
+        <label>Title ES</label>
+        <input class="title-es" value="${item.translations.es.title}" />
+        <label>Author</label>
+        <input class="author" value="${item.author}" />
+        <label>Type</label>
+        <select class="type">
+          <option value="book" ${item.type === "book" ? "selected" : ""}>book</option>
+          <option value="article" ${item.type === "article" ? "selected" : ""}>article</option>
+          <option value="course" ${item.type === "course" ? "selected" : ""}>course</option>
+        </select>
+        <label>URL</label>
+        <input class="url" value="${item.url || ""}" />
+        <button type="button" class="save secondary">Save</button>
+        <button type="button" class="delete danger">Delete</button>
+      </div>
+    `,
+      )
+      .join("");
+
+    container.querySelectorAll(".save").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        await apiFetch(`/api/reading/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            author: (card.querySelector(".author") as HTMLInputElement).value,
+            type: (card.querySelector(".type") as HTMLSelectElement).value,
+            url: (card.querySelector(".url") as HTMLInputElement).value || null,
+            sort_order: 0,
+            translations: {
+              en: { title: (card.querySelector(".title-en") as HTMLInputElement).value },
+              es: { title: (card.querySelector(".title-es") as HTMLInputElement).value },
+            },
+          }),
+        });
+        showStatus("Saved", "success");
+      });
+    });
+
+    container.querySelectorAll(".delete").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        if (!confirm("Delete?")) return;
+        await apiFetch(`/api/reading/${id}`, { method: "DELETE" });
+        await load();
+      });
+    });
+  }
+
+  const addBtn = document.createElement("button");
+  addBtn.textContent = "Add item";
+  addBtn.className = "secondary";
+  addBtn.addEventListener("click", async () => {
+    await apiFetch("/api/reading", {
+      method: "POST",
+      body: JSON.stringify({
+        author: "Author",
+        type: "book",
+        url: null,
+        sort_order: 0,
+        translations: { en: { title: "Title" }, es: { title: "Título" } },
+      }),
+    });
+    await load();
+  });
+  document.querySelector(".admin-main")?.appendChild(addBtn);
+
+  load().catch((e) => showStatus(String(e), "error"));
+</script>

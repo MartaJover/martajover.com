@@ -1,17 +1,21 @@
 ---
 import Button from "@/components/ui/Button.astro";
-import presentation from "@/data/presentation";
+import { getCurrentLocale, getPageTranslations, localizePath } from "@/i18n";
+
+const locale = getCurrentLocale(Astro);
+const t = getPageTranslations(Astro);
+const firstName = t.presentation.name.split(" ")[0];
 ---
 
 <section class="hero" id="top">
   <div class="hero-copy">
-    <h1 class="display-title">
-      Hi, I'm {presentation.name.split(" ")[0]}. {presentation.subtitle}
-    </h1>
-    <p class="hero-role">{presentation.title}</p>
+    <p class="eyebrow">{t.hero.eyebrow}</p>
+    <h1 class="display-title">{t.hero.greeting} {firstName}.</h1>
+    <p class="hero-role">{t.presentation.title}</p>
+    <p class="hero-text">{t.presentation.subtitle}</p>
     <div class="hero-actions">
-      <Button href="/cv.pdf" label="Download CV" download />
-      <Button href="/contact" label="Get in touch" />
+      <Button href="/cv.pdf" label={t.hero.downloadCv} download />
+      <Button href={localizePath("/contact", locale)} label={t.hero.getInTouch} />
     </div>
   </div>
 </section>

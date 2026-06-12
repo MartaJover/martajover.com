@@ -1,0 +1,75 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="UI Copy" active="ui">
+  <h2>UI Copy</h2>
+  <p style="color: var(--muted)">
+    Page chrome, labels, and featured skills per locale. Stored as JSON in <code>ui_copy</code>.
+  </p>
+  <div id="status"></div>
+
+  <div class="locale-tabs">
+    <button type="button" class="locale-tab active" data-locale="en">EN</button>
+    <button type="button" class="locale-tab" data-locale="es">ES</button>
+  </div>
+
+  <form id="ui-form" class="card">
+    <label for="content">Content JSON</label>
+    <textarea id="content" name="content" rows="24" spellcheck="false" required></textarea>
+    <button type="submit">Save UI copy</button>
+  </form>
+</AdminLayout>
+
+<script>
+  import { apiFetch } from "@/lib/api";
+
+  const form = document.getElementById("ui-form") as HTMLFormElement;
+  const contentField = document.getElementById("content") as HTMLTextAreaElement;
+  const status = document.getElementById("status")!;
+  let activeLocale: "en" | "es" = "en";
+  const cache: Partial<Record<"en" | "es", string>> = {};
+
+  function showStatus(message: string, type: "success" | "error") {
+    status.innerHTML = `<div class="status ${type}">${message}</div>`;
+  }
+
+  document.querySelectorAll(".locale-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      cache[activeLocale] = contentField.value;
+      activeLocale = tab.getAttribute("data-locale") as "en" | "es";
+      document.querySelectorAll(".locale-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      void loadLocale(activeLocale);
+    });
+  });
+
+  async function loadLocale(locale: "en" | "es") {
+    if (cache[locale]) {
+      contentField.value = cache[locale]!;
+      return;
+    }
+    const data = await apiFetch<{ content: unknown }>(`/api/ui/${locale}`);
+    const formatted = JSON.stringify(data.content, null, 2);
+    cache[locale] = formatted;
+    contentField.value = formatted;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    cache[activeLocale] = contentField.value;
+
+    try {
+      const parsed = JSON.parse(contentField.value);
+      await apiFetch(`/api/ui/${activeLocale}`, {
+        method: "PUT",
+        body: JSON.stringify(parsed),
+      });
+      showStatus(`Saved UI copy (${activeLocale.toUpperCase()})`, "success");
+    } catch (error) {
+      showStatus(error instanceof Error ? error.message : "Invalid JSON or save failed", "error");
+    }
+  });
+
+  void loadLocale("en");
+</script>

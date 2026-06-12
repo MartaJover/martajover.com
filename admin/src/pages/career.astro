@@ -1,0 +1,96 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Career Timeline" active="career">
+  <h2>Career Timeline</h2>
+  <div id="status"></div>
+  <div id="career-list"></div>
+</AdminLayout>
+
+<script>
+  import { apiFetch } from "@/lib/api";
+
+  const container = document.getElementById("career-list")!;
+  const status = document.getElementById("status")!;
+
+  function showStatus(message: string, type: "success" | "error") {
+    status.innerHTML = `<div class="status ${type}">${message}</div>`;
+  }
+
+  async function load() {
+    const items = await apiFetch<any[]>("/api/career");
+    container.innerHTML = items
+      .map(
+        (item) => `
+      <div class="card" data-id="${item.id}">
+        <label>Role EN</label>
+        <input class="role-en" value="${item.translations.en.role}" />
+        <label>Description EN</label>
+        <textarea class="desc-en">${item.translations.en.description}</textarea>
+        <label>Role ES</label>
+        <input class="role-es" value="${item.translations.es.role}" />
+        <label>Description ES</label>
+        <textarea class="desc-es">${item.translations.es.description}</textarea>
+        <button type="button" class="save secondary">Save</button>
+        <button type="button" class="delete danger">Delete</button>
+      </div>
+    `,
+      )
+      .join("");
+
+    container.querySelectorAll(".save").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        await apiFetch(`/api/career/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            sort_order: 0,
+            translations: {
+              en: {
+                role: (card.querySelector(".role-en") as HTMLInputElement).value,
+                description: (card.querySelector(".desc-en") as HTMLTextAreaElement).value,
+              },
+              es: {
+                role: (card.querySelector(".role-es") as HTMLInputElement).value,
+                description: (card.querySelector(".desc-es") as HTMLTextAreaElement).value,
+              },
+            },
+          }),
+        });
+        showStatus("Saved", "success");
+      });
+    });
+
+    container.querySelectorAll(".delete").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const card = (e.target as HTMLElement).closest(".card")!;
+        const id = card.getAttribute("data-id")!;
+        if (!confirm("Delete?")) return;
+        await apiFetch(`/api/career/${id}`, { method: "DELETE" });
+        await load();
+      });
+    });
+  }
+
+  const addBtn = document.createElement("button");
+  addBtn.textContent = "Add item";
+  addBtn.className = "secondary";
+  addBtn.addEventListener("click", async () => {
+    await apiFetch("/api/career", {
+      method: "POST",
+      body: JSON.stringify({
+        sort_order: 0,
+        translations: {
+          en: { role: "Role", description: "Description" },
+          es: { role: "Rol", description: "Descripción" },
+        },
+      }),
+    });
+    await load();
+  });
+  document.querySelector(".admin-main")?.appendChild(addBtn);
+
+  load().catch((e) => showStatus(String(e), "error"));
+</script>

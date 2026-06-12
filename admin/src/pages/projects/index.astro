@@ -1,0 +1,44 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Projects" active="projects">
+  <h2>Projects</h2>
+  <div id="status"></div>
+  <p><a href="/projects/new" class="btn">New project</a></p>
+  <div id="projects-list"></div>
+</AdminLayout>
+
+<script>
+  import { apiFetch } from "@/lib/api";
+
+  const list = document.getElementById("projects-list")!;
+  const status = document.getElementById("status")!;
+
+  async function load() {
+    const projects = await apiFetch<any[]>("/api/projects");
+    list.innerHTML = `
+      <table>
+        <thead><tr><th>Title (EN)</th><th>Slug</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          ${projects
+            .map(
+              (p) => `
+            <tr>
+              <td>${p.translations.en?.title ?? p.slug}</td>
+              <td><code>${p.slug}</code></td>
+              <td>${p.status}${p.featured ? " ★" : ""}</td>
+              <td><a href="/projects/${p.id}">Edit</a></td>
+            </tr>
+          `,
+            )
+            .join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  load().catch((e) => {
+    status.innerHTML = `<div class="status error">${e}</div>`;
+  });
+</script>

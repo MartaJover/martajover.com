@@ -1,0 +1,85 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Media" active="media">
+  <h2>Media Assets</h2>
+  <div id="status"></div>
+
+  <form id="upload-form" class="card" enctype="multipart/form-data">
+    <label>Slug</label>
+    <input name="slug" required placeholder="fincup-cover" />
+    <label>Alt text</label>
+    <input name="alt_text" />
+    <label>File</label>
+    <input name="file" type="file" accept="image/*" required />
+    <button type="submit">Upload</button>
+  </form>
+
+  <div id="media-list"></div>
+</AdminLayout>
+
+<script>
+  import { apiFetch, getToken } from "@/lib/api";
+
+  const API_URL = import.meta.env.PUBLIC_API_URL || "http://localhost:8000";
+  const list = document.getElementById("media-list")!;
+  const status = document.getElementById("status")!;
+  const form = document.getElementById("upload-form") as HTMLFormElement;
+
+  function showStatus(message: string, type: "success" | "error") {
+    status.innerHTML = `<div class="status ${type}">${message}</div>`;
+  }
+
+  async function load() {
+    const items = await apiFetch<any[]>("/api/media");
+    list.innerHTML = `
+      <table>
+        <thead><tr><th>Slug</th><th>Filename</th><th>Preview</th><th></th></tr></thead>
+        <tbody>
+          ${items
+            .map(
+              (item) => `
+            <tr>
+              <td><code>${item.slug}</code></td>
+              <td>${item.filename}</td>
+              <td><img src="${API_URL}/api/media/${item.slug}/file" alt="" width="80" /></td>
+              <td><button class="danger delete-media" data-id="${item.id}">Delete</button></td>
+            </tr>
+          `,
+            )
+            .join("")}
+        </tbody>
+      </table>
+    `;
+
+    list.querySelectorAll(".delete-media").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        const id = (e.target as HTMLElement).getAttribute("data-id")!;
+        if (!confirm("Delete media?")) return;
+        await apiFetch(`/api/media/${id}`, { method: "DELETE" });
+        await load();
+      });
+    });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    try {
+      const response = await fetch(`${API_URL}/api/media`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${getToken()}` },
+        body: fd,
+      });
+      if (!response.ok) throw new Error(await response.text());
+      showStatus("Uploaded", "success");
+      form.reset();
+      await load();
+    } catch (err) {
+      showStatus(String(err), "error");
+    }
+  });
+
+  load().catch((e) => showStatus(String(e), "error"));
+</script>

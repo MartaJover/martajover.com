@@ -104,6 +104,99 @@ export type CmsReadingItem = {
   url?: string;
 };
 
+export type CmsFeaturedSkill = {
+  title: string;
+  description: string;
+  highlights: string[];
+};
+
+export type CmsUi = {
+  header: {
+    brandAria: string;
+    contactCta: string;
+    menuToggle: string;
+    langEn: string;
+    langEs: string;
+    switchToEn: string;
+    switchToEs: string;
+  };
+  footer: {
+    ctaTitle: string;
+    ctaBeforeResume: string;
+    ctaAfterResume: string;
+    resume: string;
+    rights: string;
+  };
+  hero: {
+    eyebrow: string;
+    greeting: string;
+    downloadCv: string;
+    getInTouch: string;
+  };
+  featuredSkills: CmsFeaturedSkill[];
+  about: {
+    metaDescription: string;
+    title: string;
+    subtitle: string;
+    paragraph1: string;
+    paragraph2: string;
+    badges: string[];
+    bridgeTitle: string;
+    bridgeItems: { title: string; description: string }[];
+  };
+  experience: {
+    metaDescription: string;
+    title: string;
+    subtitle: string;
+  };
+  projects: {
+    metaDescription: string;
+    title: string;
+    subtitle: string;
+    allProjects: string;
+    caseStudy: string;
+    project: string;
+    challenge: string;
+    legacyTitle: string;
+    goalsTitle: string;
+    architecture: string;
+    actions: string;
+    timeline: string;
+    results: string;
+    resultsNote: string;
+    comingSoon: string;
+    discussProject: string;
+    featured: string;
+  };
+  resume: {
+    metaDescription: string;
+    title: string;
+    subtitle: string;
+    downloadPdf: string;
+    contactMe: string;
+    experience: string;
+    contact: string;
+    skills: string;
+    education: string;
+    educationDegree: string;
+    educationCurrent: string;
+  };
+  contact: {
+    metaDescription: string;
+    title: string;
+    subtitle: string;
+    linkedInHint: string;
+    githubHint: string;
+    emailHint: string;
+    directEmail: string;
+  };
+  skills: {
+    title: string;
+    subtitle: string;
+  };
+  skipLink: string;
+};
+
 export type CmsData = {
   site: {
     url: string;
@@ -118,4 +211,5 @@ export type CmsData = {
   careerTimeline: CmsCareerTimelineItem[];
   readingNow: CmsReadingItem[];
   mediaAssets: CmsMediaAsset[];
+  ui: CmsUi;
 };

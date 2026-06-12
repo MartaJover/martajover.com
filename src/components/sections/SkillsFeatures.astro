@@ -1,10 +1,12 @@
 ---
-import { featuredSkills } from "@/data/skills";
+import { getPageTranslations } from "@/i18n";
+
+const t = getPageTranslations(Astro);
 ---
 
 <section id="skills">
   {
-    featuredSkills.map((skill) => (
+    t.featuredSkills.map((skill) => (
       <article class="editorial-section">
         <div class="section-rail">
           <p class="section-kicker">{skill.title}</p>
