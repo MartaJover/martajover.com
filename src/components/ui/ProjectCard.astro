@@ -5,7 +5,7 @@ type Props = Project & {
   prominent?: boolean;
 };
 
-const { slug, title, subtitle, description, tags, prominent = false } = Astro.props;
+const { slug, title, subtitle, description, tags, coverImage, prominent = false } = Astro.props;
 ---
 
 <article
@@ -14,6 +14,19 @@ const { slug, title, subtitle, description, tags, prominent = false } = Astro.pr
     prominent && "md:col-span-2 md:flex-row md:gap-8 md:p-8",
   ]}
 >
+  {
+    coverImage && (
+      <div class:list={["mb-4 overflow-hidden rounded-lg", prominent && "md:mb-0 md:max-w-xs md:shrink-0"]}>
+        <img
+          src={coverImage.publicPath}
+          alt={coverImage.altText ?? title}
+          class="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        />
+      </div>
+    )
+  }
+
   <div class="flex-1">
     <div class="flex items-start justify-between gap-4">
       <div>

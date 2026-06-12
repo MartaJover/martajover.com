@@ -4,6 +4,8 @@
 # build
 /dist
 /.astro
+/src/generated/cms.json
+/public/media/
 
 # misc
 .DS_Store
@@ -16,7 +18,9 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env
-.env*
+.env
+.env.local
+.env.*.local
 
 # vercel
 .vercel

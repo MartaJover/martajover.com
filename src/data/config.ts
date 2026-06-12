@@ -1,4 +1,7 @@
-export const SITE_URL = "https://martajover.com";
-export const SITE_NAME = "Marta Jover";
-export const SITE_DESCRIPTION =
-  "Design Engineer & Front-End Developer focused on UX, front-end architecture, process modernization, and AI-powered automation.";
+import { getCmsData } from "./cms";
+
+const cms = getCmsData();
+
+export const SITE_URL = cms.site.url;
+export const SITE_NAME = cms.site.name;
+export const SITE_DESCRIPTION = cms.site.description;

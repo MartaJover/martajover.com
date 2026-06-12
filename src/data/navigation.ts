@@ -1,13 +1,6 @@
-export type NavItem = {
-  label: string;
-  href: string;
-};
+import type { CmsNavItem } from "@/types/cms";
+import { getCmsData } from "./cms";
 
-export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Experience", href: "/experience" },
-  { label: "Projects", href: "/projects" },
-  { label: "Resume", href: "/resume" },
-  { label: "Contact", href: "/contact" },
-];
+export type NavItem = CmsNavItem;
+
+export const mainNav: NavItem[] = getCmsData().navigation;

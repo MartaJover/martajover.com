@@ -15,12 +15,28 @@ Built with [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com)
 
 ## Development
 
+Site content (projects, experience, skills, images) is stored in PostgreSQL and synced to the Astro build at compile time.
+
+### First-time setup
+
 ```bash
 npm install
+cp .env.example .env
+npm run db:up          # start Postgres via Docker
+npm run db:seed        # populate DB from seed data
+npm run cms:sync       # generate src/generated/cms.json + public/media/
 npm run dev
 ```
 
 Open [http://localhost:4321](http://localhost:4321).
+
+### Daily workflow
+
+```bash
+npm run db:up          # if Docker is not running
+npm run cms:sync       # after editing content in the database
+npm run dev
+```
 
 ## Build
 
@@ -28,6 +44,17 @@ Open [http://localhost:4321](http://localhost:4321).
 npm run build
 npm run preview
 ```
+
+`npm run build` runs `cms:sync` first, so `DATABASE_URL` must point to a reachable Postgres instance (local Docker or a cloud provider like Neon/Supabase for Vercel).
+
+## CMS (PostgreSQL)
+
+| Command | Description |
+|---------|-------------|
+| `npm run db:up` | Start Postgres container |
+| `npm run db:down` | Stop Postgres container |
+| `npm run db:seed` | Reset and seed database |
+| `npm run cms:sync` | Export DB → `src/generated/cms.json` + `public/media/` |
 
 ## Deploy
 
@@ -47,7 +74,7 @@ src/
 
 ## Customization
 
-- **Content**: Edit files in `src/data/` for experience, projects, skills, and presentation info
-- **Blog**: Add markdown posts to `src/content/posts/`
+- **Content**: Manage in PostgreSQL (`npm run db:seed` for initial data, then edit via SQL or a future admin UI). Run `npm run cms:sync` after changes.
+- **Blog**: Add markdown posts to `src/content/posts/` (stays in git, not in the CMS)
 - **Resume**: Replace `public/cv.pdf` with your latest resume
 - **OG Image**: Replace `public/opengraph-image.jpg`

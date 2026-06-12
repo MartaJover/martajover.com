@@ -20,52 +20,7 @@ if (!project) {
   return Astro.redirect("/projects");
 }
 
-const isPrecygrap = slug === "precygrap-digital-modernization";
-
-const transformations = [
-  {
-    number: 1,
-    title: "Website Migration",
-    from: { label: "From", items: ["HTML", "CSS", "Bootstrap"] },
-    to: { label: "To", items: ["Astro", "Tailwind CSS"] },
-    benefits: ["Better performance", "Better developer experience", "Reusable architecture"],
-  },
-  {
-    number: 2,
-    title: "Version Control Transformation",
-    from: { label: "From", items: ["Finder folders", "Manual copies", "File duplication"] },
-    to: { label: "To", items: ["Git", "GitHub workflow"] },
-    benefits: ["Traceability", "Collaboration", "Safer deployments"],
-  },
-  {
-    number: 3,
-    title: "Planned CI/CD Implementation",
-    from: { label: "From", items: ["Dreamweaver", "FTP deployment"] },
-    to: { label: "To", items: ["GitHub Actions", "Automated deployments", "Vercel pipeline"] },
-    benefits: ["Faster releases", "Reduced human error"],
-  },
-  {
-    number: 4,
-    title: "Component Architecture",
-    from: { label: "From", items: ["Dreamweaver templates"] },
-    to: { label: "To", items: ["Astro components"] },
-    benefits: ["Reusability", "Consistency", "Easier maintenance"],
-  },
-  {
-    number: 5,
-    title: "AI Automation",
-    from: { label: "Examples", items: ["Manual content updates", "Repetitive admin tasks", "Data entry"] },
-    to: { label: "To", items: ["Content workflows", "Productivity tools", "Data transformation"] },
-    benefits: ["Time savings", "Fewer errors", "Scalable processes"],
-  },
-];
-
-const timelineSteps = [
-  { phase: "Q3 2024", title: "Audit & Planning", description: "Mapped legacy stack, identified pain points, defined modernization goals." },
-  { phase: "Q4 2024", title: "Stack Migration", description: "Migrated from HTML/CSS/Bootstrap to Astro and Tailwind CSS." },
-  { phase: "Q1 2025", title: "Git & Workflow", description: "Introduced version control, GitHub workflows, and component architecture." },
-  { phase: "Q2 2025", title: "CI/CD & Automation", description: "Planned automated deployments and AI-powered content workflows." },
-];
+const caseStudy = project.caseStudy;
 ---
 
 <Layout
@@ -78,8 +33,18 @@ const timelineSteps = [
       <header class="reveal mb-16 max-w-3xl">
         <Button href="/projects" label="← All Projects" variant="ghost" class="mb-8" />
         <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-          {isPrecygrap ? "Case Study" : "Project"}
+          {caseStudy ? "Case Study" : "Project"}
         </span>
+        {
+          project.coverImage && (
+            <img
+              src={project.coverImage.publicPath}
+              alt={project.coverImage.altText ?? project.title}
+              class="mt-6 w-full rounded-xl border border-surface-border object-cover max-h-96"
+              loading="eager"
+            />
+          )
+        }
         <h1 class="mt-4 text-3xl font-bold tracking-tight text-content md:text-5xl">{project.title}</h1>
         <p class="mt-3 text-lg text-accent">{project.subtitle}</p>
         <p class="mt-6 text-lg leading-relaxed text-content-muted">{project.description}</p>
@@ -91,7 +56,7 @@ const timelineSteps = [
       </header>
 
       {
-        isPrecygrap && (
+        caseStudy && (
           <>
             <section class="mb-16" aria-labelledby="challenge-heading">
               <h2 id="challenge-heading" class="mb-6 text-2xl font-semibold text-content">Challenge</h2>
@@ -99,7 +64,7 @@ const timelineSteps = [
                 <div class="card p-6">
                   <h3 class="font-medium text-content">Legacy Website & Workflow</h3>
                   <ul class="mt-4 space-y-2" role="list">
-                    {["HTML + CSS + Bootstrap", "Dreamweaver templates", "FTP deployment", "Manual processes", "No version control"].map((item) => (
+                    {caseStudy.challengeItems.map((item) => (
                       <li class="flex gap-2 text-sm text-content-muted">
                         <span class="text-red-400" aria-hidden="true">×</span>
                         {item}
@@ -110,7 +75,7 @@ const timelineSteps = [
                 <div class="card p-6">
                   <h3 class="font-medium text-content">Goals</h3>
                   <ul class="mt-4 space-y-2" role="list">
-                    {["Modernize the stack", "Improve maintainability", "Improve scalability", "Reduce repetitive work", "Create a future-proof workflow"].map((item) => (
+                    {caseStudy.goalItems.map((item) => (
                       <li class="flex gap-2 text-sm text-content-muted">
                         <span class="text-emerald-400" aria-hidden="true">✓</span>
                         {item}
@@ -125,20 +90,12 @@ const timelineSteps = [
               <h2 id="architecture-heading" class="mb-6 text-2xl font-semibold text-content">Architecture</h2>
               <div class="grid gap-6 lg:grid-cols-2">
                 <ArchitectureDiagram
-                  title="Before — Legacy Stack"
-                  layers={[
-                    { label: "Deployment", items: ["Dreamweaver", "FTP"] },
-                    { label: "Templates", items: ["DWT files", "Manual includes"] },
-                    { label: "Frontend", items: ["HTML", "CSS", "Bootstrap"] },
-                  ]}
+                  title={caseStudy.architectureBefore.title}
+                  layers={caseStudy.architectureBefore.layers}
                 />
                 <ArchitectureDiagram
-                  title="After — Modern Stack"
-                  layers={[
-                    { label: "Deployment", items: ["GitHub Actions", "Vercel"] },
-                    { label: "Components", items: ["Astro components", "Content collections"] },
-                    { label: "Frontend", items: ["Astro", "Tailwind CSS", "TypeScript"] },
-                  ]}
+                  title={caseStudy.architectureAfter.title}
+                  layers={caseStudy.architectureAfter.layers}
                 />
               </div>
             </section>
@@ -146,7 +103,7 @@ const timelineSteps = [
             <section class="mb-16" aria-labelledby="actions-heading">
               <h2 id="actions-heading" class="mb-8 text-2xl font-semibold text-content">Actions</h2>
               <div class="space-y-6">
-                {transformations.map((t) => (
+                {caseStudy.transformations.map((t) => (
                   <TransformationCard {...t} />
                 ))}
               </div>
@@ -155,7 +112,7 @@ const timelineSteps = [
             <section class="mb-16 grid gap-6 lg:grid-cols-2" aria-labelledby="timeline-heading">
               <div>
                 <h2 id="timeline-heading" class="mb-6 text-2xl font-semibold text-content">Timeline</h2>
-                <ProcessTimeline steps={timelineSteps} />
+                <ProcessTimeline steps={caseStudy.timelineSteps} />
               </div>
               <div>
                 <h2 class="mb-6 text-2xl font-semibold text-content">Results</h2>
@@ -174,7 +131,7 @@ const timelineSteps = [
       }
 
       {
-        !isPrecygrap && (
+        !caseStudy && (
           <section class="card p-8 text-center">
             <p class="text-content-muted">Full case study coming soon.</p>
             <div class="mt-6">
